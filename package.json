@@ -2,7 +2,7 @@
   "name": "nubibuilds-dark",
   "displayName": "NubiShell",
   "description": "Three green hacker-terminal dark themes: Root (modern terminal), Phosphor (classic green CRT) and Moss (soft, for long sessions). WCAG-checked contrast, softened to be easy on the eyes, with full semantic highlighting. Formerly NubiBuilds Dark.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "danaharliansyah",
   "author": {
     "name": "Dana Harliansyah"

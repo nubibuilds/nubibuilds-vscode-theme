@@ -6,7 +6,7 @@ Status per 29 Desember 2026, versi 0.2.0 (disiapkan untuk rilis).
 
 **Uji manual 0.2.0 lolos.** Pemilik proyek melaporkan pada 29 Desember 2026 bahwa uji ketiga tema (Root, Phosphor, Moss) di VS Code lolos. Laporannya untuk uji secara keseluruhan; hasil per langkah tidak dicatat terpisah. Item yang merujuk langkah `→ T…` pertama kali ditandai `[x]` pada uji 14 November 2026 dengan palet lama (NubiBuilds Dark 0.1.x). Yang dibuktikan otomatis oleh `npm run check`: Color ID terdaftar resmi, warna dan gaya tiap kategori sesuai tabel, rasio kontras terpenuhi, dan semua nilai berasal dari palet.
 
-**Yang masih terbuka:** tangkapan layar asli dari VS Code (T15); 64 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
+**Yang masih terbuka:** tangkapan layar asli dari VS Code (T15); uji ulang latar menyatu (T1); 59 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
 
 ## Keputusan desain ulang 0.2.0
 
@@ -19,7 +19,7 @@ Pemilik proyek meminta semua tema dan namanya dirancang ulang dengan nuansa hija
 | **NubiShell Moss** | Hijau lumut di latar yang lebih terang; paling lembut | 9,5:1 |
 
 - ID extension tetap `nubibuilds-dark` supaya pengguna lama menerima pembaruan; hanya `displayName` yang berubah.
-- Ketiga tema memakai aturan yang sama dan hanya berbeda palet serta kekuatan sorotan. Editor memakai `bg` (area paling terang), sidebar, panel dan terminal `surface`, bar `bar`. Baris aktif memakai `hover`.
+- Ketiga tema memakai aturan yang sama dan hanya berbeda palet serta kekuatan sorotan. Seluruh jendela (editor, tab, Activity Bar, sidebar, panel, terminal, Status Bar, Title Bar) memakai `bg` dan hanya dipisah garis samar `divider`, yaitu titik tengah `line` dan `bg`. `surface` dan `bar` dipakai menu, widget dan popup. Baris aktif memakai `hover`.
 - Peran syntax (`keyword`, `string`, `func`, `type`, `number`, `property`, `module`, `operator`, `tag`) dipisah dari warna sinyal UI. Dulu keduanya memakai nama yang sama, mis. `amber` untuk tipe sekaligus peringatan.
 - `variable.readonly` menjadi teks biasa. Dulu `const` lokal berwarna sama dengan angka, sehingga file TypeScript penuh warna oranye.
 - `dim`, `operator`, dan beberapa warna Phosphor serta Moss sedikit lebih terang daripada di prototype supaya komentar tetap ≥ 4,5:1 di atas seleksi.
@@ -50,7 +50,7 @@ Kekuatan sorotan, disetel supaya semua warna syntax tetap ≥ 4,5:1 di atasnya, 
 | Komponen non-teks terendah (minimum 3:1) | 3,10 | 3,09 | 3,10 |
 | Jarak kategori syntax terendah (ΔE minimum 12) | 15,71 | 12,23 | 12,30 |
 
-Tiap tema menetapkan 837 Color ID, 54 aturan token TextMate (240 selector scope), dan 46 aturan semantic token.
+Tiap tema menetapkan 842 Color ID, 54 aturan token TextMate (240 selector scope), dan 46 aturan semantic token.
 
 ### Verifikasi Color ID
 
@@ -62,11 +62,11 @@ Yang tidak diverifikasi adalah perilaku tiap ID di VS Code yang terpasang (1.146
 
 - `shadow` `#000000`, selalu dengan alpha (40% atau 50%). Bayangan widget harus lebih gelap dari `bar`, warna tergelap di palet, jadi tidak ada warna palet yang bisa dipakai.
 
-### Color ID yang sengaja dibiarkan default (134)
+### Color ID yang sengaja dibiarkan default (129)
 
 | Kelompok | Jumlah | Alasan |
 | --- | --- | --- |
-| `agents*`, `agent*`, `modern*`, `surface.*`, `activeSessionView.*`, `inactiveSessionView.*` | 64 | Bagian UI baru yang tidak tercakup checklist. Saya tidak bisa memastikan komponen mana yang memakainya tanpa melihatnya, jadi tidak saya tebak |
+| `agents*`, `agent*`, `modern*`, `surface.*`, `activeSessionView.*`, `inactiveSessionView.*` | 59 | Bagian UI baru yang tidak tercakup checklist. Lima ID yang mengatur latar celah dan garis kartu Modern UI ditetapkan (`modernUI.shellBackground`, `modernUI.inactiveShellBackground`, `surface.border`, `modernActivityBar.border`, `modernPanel.border`). Untuk sisanya, saya tidak bisa memastikan komponen mana yang memakainya tanpa melihatnya, jadi tidak saya tebak |
 | `editorIndentGuide.background2`–`6`, `activeBackground2`–`6`, dan dua ID lama tanpa angka | 12 | Hanya tingkat 1 yang dipakai; tingkat lain bawaan transparan. ID tanpa angka sudah usang |
 | `testing.icon*.retired` | 6 | VS Code menurunkannya sendiri dari ikon tes yang sudah ditetapkan |
 | `contrastBorder`, `contrastActiveBorder` | 2 | Khusus High Contrast; menetapkannya di tema biasa menggambar border di semua komponen |
@@ -104,7 +104,7 @@ Kriteria:
 - [x] Ikon dan badge terbaca → T1 (kontras teks badge sudah lulus)
 - [x] Hover, focus dan active bisa dibedakan → T1
 - [x] Header dan border konsisten → T1
-- [x] Pemisahan sidebar dari editor jelas → T1. Catatan: `line` hanya pemisah dekoratif dan `surface` hampir sama dengan `bg`
+- [ ] Seluruh jendela satu latar, dipisah garis samar `divider` → T1. **Perlu diuji ulang di VS Code**, dengan dan tanpa Modern UI; kesamaan warnanya sudah diperiksa `check-coverage.mjs`
 - [x] Tab aktif berbeda jelas dari yang tidak aktif → T1
 - [x] Status debugging berbeda dari normal → T10 (latar `amber`, sudah lulus kontras)
 - [x] Error, warning dan informasi tidak hanya dibedakan lewat warna → T7, T14 (ikon dan squiggle milik VS Code; tema tidak bisa menjaminnya)
@@ -235,7 +235,7 @@ Perbedaan yang disengaja: nama `const` di deklarasinya berwarna `number` menurut
 
 ## 6. Terminal
 
-- [x] Latar (`terminal.background` = `surface`) · [x] Teks (`terminal.foreground`) · [x] Kursor (`terminalCursor.foreground`, `.background`) · [x] Seleksi (`terminal.selectionBackground`, `.inactiveSelectionBackground`)
+- [x] Latar (`terminal.background` = `bg`) · [x] Teks (`terminal.foreground`) · [x] Kursor (`terminalCursor.foreground`, `.background`) · [x] Seleksi (`terminal.selectionBackground`, `.inactiveSelectionBackground`)
 - [x] ANSI Black · [x] Red · [x] Green · [x] Yellow · [x] Blue · [x] Magenta · [x] Cyan · [x] White: 16 ID `terminal.ansi*`, normal ≠ bright untuk tiap pasangan
 - [x] **(tambahan)** `terminalCommandDecoration.*`, `terminal.findMatch*`, `terminal.tab.activeBorder`, `terminal.border`, `terminalStickyScroll.*`, `terminalOverviewRuler.*`, `terminalSymbolIcon.*`
 
@@ -396,7 +396,7 @@ Pengecualian kontras yang berlaku (dicetak oleh `npm run check:contrast`):
 - `faint` (nomor baris, whitespace, file ignored): 3,2–3,6:1, di bawah 4,5:1 sesuai izin spesifikasi.
 - `muted` di atas baris list yang terpilih dan terfokus (`selectionList`): 3,9:1. Ini mengenai teks nonaktif atau teks yang sengaja diredupkan di baris terpilih.
 - ANSI bright black di atas seleksi terminal: ≥ 3:1.
-- `line` sebagai pemisah: 1,4–1,5:1, tanpa syarat.
+- `line` sebagai pemisah: 1,4–1,5:1, tanpa syarat. `divider` di antara bagian jendela sengaja lebih samar lagi.
 - Slider scrollbar saat diam: 1,2–1,3:1; saat hover 2,0–2,1:1. Spesifikasi meminta slider `line` transparan; ini di bawah 3:1 untuk komponen non-teks. Naikkan alpha di `scripts/build-theme.mjs` kalau terasa sulit ditemukan.
 
 Kriteria:
@@ -412,7 +412,7 @@ Kriteria:
 
 - [x] Semua kelompok prioritas utama diperiksa: otomatis dan manual
 - [x] Semua Color ID relevan dari dokumentasi resmi dipetakan: 837 dari 971; 134 sisanya dijelaskan di atas
-- [~] Tidak ada warna penting yang hanya mengandalkan default tanpa keputusan: keputusan untuk yang dibiarkan default sudah dicatat, tetapi 64 ID UI baru (`agents*`, `modern*`, dan sejenisnya) dibiarkan karena tidak bisa saya nilai, bukan karena sudah diputuskan warnanya
+- [~] Tidak ada warna penting yang hanya mengandalkan default tanpa keputusan: keputusan untuk yang dibiarkan default sudah dicatat, tetapi 59 ID UI baru (`agents*`, `modern*`, dan sejenisnya) dibiarkan karena tidak bisa saya nilai, bukan karena sudah diputuskan warnanya
 - [ ] ~~Dark/light konsisten secara semantik~~ tidak berlaku: hanya varian gelap
 - [x] Syntax diuji pada beberapa bahasa dan file nyata → T4 (file contoh sudah ada)
 - [x] Semantic highlighting diuji dengan language server yang sesuai → T5

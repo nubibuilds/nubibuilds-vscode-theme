@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- The whole window now shares one background. The activity bar, side bar, panel,
+  terminal, status bar, title bar and tab strip use the editor colour in all
+  three themes; before, they were darker.
+- The lines between those parts are softer.
+- Set the shell and card outline colours of VS Code's Modern UI, so they follow
+  the same background and lines.
+- Menus, suggestions and other pop-ups are unchanged.
+
 ## 0.2.0 (2026-12-29)
 
 The extension is now called **NubiShell**. The extension ID is unchanged

@@ -23,21 +23,22 @@ Setelah mengubah `scripts/build-theme.mjs`, jalankan `npm run build`, lalu di Ex
 
 | Periksa | Harus terlihat | Tanda gagal |
 | --- | --- | --- |
-| Activity Bar | Latar `bar`; ikon tidak aktif redup, ikon aktif terang dengan garis `accent` di tepinya; badge hijau dengan angka gelap | Ikon aktif hanya beda tipis dari yang lain; angka badge sulit dibaca |
-| Side Bar (kiri) dan Secondary Side Bar (`View > Appearance > Secondary Side Bar`) | Latar `surface`, sedikit lebih gelap dari editor; garis `line` memisahkannya dari editor; judul bagian lebih terang dari isi | Sidebar tampak menyatu dengan editor |
-| Tab | Tab aktif berlatar sama dengan editor, teks terang, garis atas `accent`; tab lain berlatar `bar`, teks redup; hover menerangkan latar | Tab aktif sulit ditemukan |
+| Activity Bar | Latar sama dengan editor; ikon tidak aktif redup, ikon aktif terang dengan garis `accent` di tepinya; badge hijau dengan angka gelap | Ikon aktif hanya beda tipis dari yang lain; angka badge sulit dibaca |
+| Side Bar (kiri) dan Secondary Side Bar (`View > Appearance > Secondary Side Bar`) | Latar sama persis dengan editor; hanya garis samar `divider` yang memisahkan; judul bagian lebih terang dari isi | Latar sidebar berbeda dari editor, atau garisnya mencolok |
+| Tab | Tab aktif berlatar sama dengan editor, teks terang, garis atas `accent`; tab lain berlatar sama, teks redup; hover menerangkan latar | Tab aktif sulit ditemukan |
 | Tab belum disimpan | Ketik sesuatu tanpa menyimpan: titik pada tab, dan garis atas `amber` kalau `highlightModifiedTabs` menyala | Tidak ada tanda selain warna teks |
 | Tab pinned dan grup tidak fokus | Pin satu tab (klik kanan → Pin); belah editor (`Cmd+\`): grup yang tidak fokus punya garis atas abu-kehijauan, bukan `accent` | Dua grup tampak sama-sama fokus |
 | Drop target | Seret tab ke tepi editor: area tujuan berwarna hijau transparan | Area tujuan tidak terlihat |
-| Panel (`Cmd+J`) | Judul tab panel yang aktif terang dengan garis bawah `accent`; yang lain redup | Tab panel aktif tidak jelas |
-| Status Bar | Latar `bar`, teks redup, hover menerangkan item; item remote (pojok kiri) hijau dengan teks gelap | Teks status bar sulit dibaca |
+| Panel (`Cmd+J`) | Latar sama dengan editor. Judul tab panel yang aktif terang dengan garis bawah `accent`; yang lain redup | Tab panel aktif tidak jelas |
+| Status Bar | Latar sama dengan editor, teks redup, hover menerangkan item; item remote (pojok kiri) hijau dengan teks gelap | Teks status bar sulit dibaca |
 | Title Bar, Menu Bar, Command Center | Aktif: teks terang. Pindah ke aplikasi lain: teks meredup tetapi masih terbaca | Teks tidak berubah saat jendela tidak aktif, atau hilang |
+| Modern UI (kalau dinyalakan) | Celah di antara kartu berwarna sama dengan isi kartu; garis kartu samar | Kartu editor tampak sebagai panel tersendiri |
 | Breadcrumbs | Teks redup; `Cmd+Shift+.` lalu panah: item terfokus terang | Item terfokus tidak terlihat |
 | Scrollbar | Slider samar saat diam, lebih terang saat hover dan saat ditarik | Slider tidak terlihat saat hover |
 | Sash | Arahkan kursor ke batas sidebar: garis `accent` muncul | – |
 | Notifikasi | `Cmd+Shift+P` → **Notifications: Show Notifications**; picu satu toast (mis. simpan file read-only atau jalankan perintah yang gagal) | Toast menyatu dengan editor di belakangnya |
 
-**Kriteria yang ditutup:** hover, focus dan active bisa dibedakan; pemisahan sidebar dari editor jelas; tab aktif berbeda jelas.
+**Kriteria yang ditutup:** hover, focus dan active bisa dibedakan; seluruh jendela satu latar; tab aktif berbeda jelas.
 
 ## T2. File Explorer
 

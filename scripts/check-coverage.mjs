@@ -499,6 +499,41 @@ for (const [selector, scope] of agreement) {
 }
 
 // ---------------------------------------------------------------------------
+// 6b. One background for the whole window, separated only by soft lines
+// ---------------------------------------------------------------------------
+
+const windowBackgrounds = [
+  'editor.background', 'editorGutter.background', 'editorPane.background', 'editorGroup.emptyBackground',
+  'breadcrumb.background',
+  'editorGroupHeader.tabsBackground', 'editorGroupHeader.noTabsBackground',
+  'tab.activeBackground', 'tab.inactiveBackground', 'tab.unfocusedActiveBackground', 'tab.unfocusedInactiveBackground',
+  'activityBar.background', 'activityBarTop.background',
+  'sideBar.background', 'sideBarTitle.background', 'sideBarSectionHeader.background', 'sideBarStickyScroll.background',
+  'panel.background', 'panelSectionHeader.background', 'panelStickyScroll.background',
+  'outputView.background', 'outputViewStickyScroll.background',
+  'terminal.background', 'terminalStickyScroll.background',
+  'statusBar.background', 'statusBar.noFolderBackground',
+  'titleBar.activeBackground', 'titleBar.inactiveBackground', 'commandCenter.background',
+  'modernUI.shellBackground', 'modernUI.inactiveShellBackground',
+];
+const windowDividers = [
+  'activityBar.border',
+  'sideBar.border', 'sideBarTitle.border', 'sideBarSectionHeader.border', 'sideBarActivityBarTop.border',
+  'panel.border', 'panelTitle.border', 'panelSection.border', 'panelSectionHeader.border', 'terminal.border',
+  'statusBar.border', 'statusBar.noFolderBorder',
+  'titleBar.border', 'commandCenter.border', 'commandCenter.inactiveBorder',
+  'editorGroup.border', 'editorGroupHeader.border', 'editorGroupHeader.tabsBorder', 'tab.border',
+  'sideBySideEditor.horizontalBorder', 'sideBySideEditor.verticalBorder',
+  'surface.border', 'modernActivityBar.border', 'modernPanel.border',
+];
+for (const id of windowBackgrounds) {
+  if (C[id] !== p.bg) fail('One background', `${id} is ${C[id] ?? 'not set'}, expected bg ${p.bg}`);
+}
+for (const id of windowDividers) {
+  if (!p.divider || C[id] !== p.divider) fail('One background', `${id} is ${C[id] ?? 'not set'}, expected divider ${p.divider}`);
+}
+
+// ---------------------------------------------------------------------------
 // 7. Every hex value must come from the palette
 // ---------------------------------------------------------------------------
 

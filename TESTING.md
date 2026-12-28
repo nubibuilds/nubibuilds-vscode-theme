@@ -1,14 +1,14 @@
-# Uji manual NubiBuilds Dark
+# Uji manual NubiShell
 
 Satu langkah per bagian `CHECKLIST.md`. Tiap langkah menyebut **apa yang dibuka**, **apa yang harus terlihat**, dan **tanda gagal**. Setelah satu langkah lulus, ubah tanda `[~]` yang merujuk langkah itu menjadi `[x]` di `CHECKLIST.md`; kalau gagal, catat temuannya di sana.
 
-Nama warna (`accent`, `amber`, dan seterusnya) mengacu ke palet di `scripts/build-theme.mjs`.
+Nama warna (`accent`, `amber`, dan seterusnya) mengacu ke palet di `scripts/build-theme.mjs`. Nama peran syntax (`keyword`, `string`, `func`, `type`, `number`, `property`, `module`, `tag`) terpisah dari warna sinyal UI (`accent`, `amber`, `cyan`, `coral`, `violet`), dan nilainya berbeda di tiap tema.
 
 ## T0. Persiapan
 
 1. Di folder proyek, jalankan `npm run build && npm run check`. Keduanya harus selesai tanpa kegagalan.
 2. Buka folder proyek di VS Code, lalu pilih menu **Run > Start Debugging** (konfigurasi **Run Extension**). Tombolnya `F5`; di keyboard Mac tekan `Fn+F5`, karena `F5` saja membuka Dictation. Jendela baru bertajuk *Extension Development Host* terbuka pada folder `samples/`.
-3. Di jendela baru itu: `Cmd+Shift+P` → **Preferences: Color Theme** → **NubiBuilds Dark**. Ada tiga tema: **NubiBuilds Dark**, **NubiBuilds Dark Void** (semua area berlatar paling gelap) dan **NubiBuilds Dark Float** (editor lebih terang, sorotan lebih lemah). Di daftar itu, panah atas/bawah langsung mengganti tema tanpa Enter, jadi mudah dibandingkan. Jalankan semua langkah dengan NubiBuilds Dark; untuk Void dan Float cukup ulangi T1, T3, T6, T8 dan T9.
+3. Di jendela baru itu: `Cmd+Shift+P` → **Preferences: Color Theme** → **NubiShell Root**. Ada tiga tema: **NubiShell Root**, **NubiShell Phosphor** (hampir seluruhnya hijau) dan **NubiShell Moss** (paling lembut). Di daftar itu, panah atas/bawah langsung mengganti tema tanpa Enter, jadi mudah dibandingkan. Jalankan semua langkah dengan Root; untuk Phosphor dan Moss cukup ulangi T1, T3, T4, T6, T8 dan T9.
 4. Pastikan semantic highlighting menyala: buka Settings, cari `editor.semanticHighlighting.enabled`, nilainya harus `true` atau `configuredByTheme` (tema ini menyalakannya sendiri).
 5. Untuk memeriksa satu token: taruh kursor di token itu, lalu `Cmd+Shift+P` → **Developer: Inspect Editor Tokens and Scopes**. Kotak yang muncul menampilkan `foreground`, `font style`, daftar `textmate scopes`, dan, kalau language server menyediakannya, `semantic token type` beserta `modifiers`. Baris paling bawah menyebut aturan tema mana yang menang.
 6. Disarankan menyalakan `workbench.editor.highlightModifiedTabs` supaya garis `amber` pada tab yang belum disimpan terlihat.
@@ -24,7 +24,7 @@ Setelah mengubah `scripts/build-theme.mjs`, jalankan `npm run build`, lalu di Ex
 | Periksa | Harus terlihat | Tanda gagal |
 | --- | --- | --- |
 | Activity Bar | Latar `bar`; ikon tidak aktif redup, ikon aktif terang dengan garis `accent` di tepinya; badge hijau dengan angka gelap | Ikon aktif hanya beda tipis dari yang lain; angka badge sulit dibaca |
-| Side Bar (kiri) dan Secondary Side Bar (`View > Appearance > Secondary Side Bar`) | Latar `surface`, sedikit lebih terang dari editor; garis `line` memisahkannya dari editor; judul bagian lebih terang dari isi | Sidebar tampak menyatu dengan editor |
+| Side Bar (kiri) dan Secondary Side Bar (`View > Appearance > Secondary Side Bar`) | Latar `surface`, sedikit lebih gelap dari editor; garis `line` memisahkannya dari editor; judul bagian lebih terang dari isi | Sidebar tampak menyatu dengan editor |
 | Tab | Tab aktif berlatar sama dengan editor, teks terang, garis atas `accent`; tab lain berlatar `bar`, teks redup; hover menerangkan latar | Tab aktif sulit ditemukan |
 | Tab belum disimpan | Ketik sesuatu tanpa menyimpan: titik pada tab, dan garis atas `amber` kalau `highlightModifiedTabs` menyala | Tidak ada tanda selain warna teks |
 | Tab pinned dan grup tidak fokus | Pin satu tab (klik kanan → Pin); belah editor (`Cmd+\`): grup yang tidak fokus punya garis atas abu-kehijauan, bukan `accent` | Dua grup tampak sama-sama fokus |
@@ -64,7 +64,7 @@ Setelah mengubah `scripts/build-theme.mjs`, jalankan `npm run build`, lalu di Ex
 | Baris aktif, nomor baris, kursor | Baris aktif sedikit lebih terang tanpa border; nomor baris redup, nomor baris aktif terang; kursor `accent` | Nomor baris tak terbaca; kursor hilang di atas seleksi |
 | Seleksi | Blok beberapa baris termasuk komentar: semua warna syntax tetap terbaca, komentar masih terbaca | Komentar tenggelam |
 | Sorotan kata | Taruh kursor di `Repository`: kemunculan lain mendapat latar hijau tipis berborder; lokasi tulis (deklarasi) berborder lebih tegas | Sorotan tidak bisa dibedakan dari seleksi |
-| Bracket | Taruh kursor di samping `{`: pasangannya berlatar hijau tipis dengan border `accent`. Kurung bersarang berwarna berurutan: amber, violet, cyan, hijau, oranye, teal | Dua tingkat berdekatan tampak sama |
+| Bracket | Taruh kursor di samping `{`: pasangannya berlatar hijau tipis dengan border `accent`. Kurung bersarang berwarna berurutan: `operator`, `type`, `func`, `property`, `accent`, `module` | Dua tingkat berdekatan tampak sama |
 | Kurung tak berpasangan | Hapus satu `)`: kurung yatim menjadi `coral` | – |
 | Indentation guide, whitespace | Guide `line`, yang aktif lebih terang. `View > Appearance > Render Whitespace`: titik-titik redup | Guide mengganggu teks |
 | Minimap, overview ruler | Minimap tidak lebih terang dari kode; penanda error `coral`, warning `amber`, hasil pencarian `amber` di tepi kanan | Minimap atau ruler mendominasi |
@@ -89,40 +89,40 @@ Yang harus terlihat di semua bahasa:
 
 | Kategori | Warna dan gaya |
 | --- | --- |
-| Komentar | abu-kehijauan redup, italic; tag dokumentasi (`@param`) `violet` |
-| Keyword, `import`/`export` | `violet`; `this`/`self`/`super` `violet` italic |
-| Fungsi dan method | `cyan`; bawaan (`console.log`, `print`, `len`) italic |
-| Class, interface, type, enum | `amber`; tipe bawaan (`string`, `int`) italic |
-| String | hijau `accent`; escape (`\n`) dan regex `teal`; `${` `}` `violet` |
-| Angka, boolean, `null`, konstanta, enum member | `orange` |
-| Properti | `mint` |
-| Parameter | putih terang, italic |
-| Operator | abu sedang; tanda baca lebih redup |
-| Decorator / annotation | `amber` italic |
+| Komentar | abu-kehijauan redup, italic; tag dokumentasi (`@param`) `keyword` |
+| Keyword, `import`/`export` | `keyword` (hijau, sama dengan `accent`); `this`/`self`/`super` `keyword` italic |
+| Fungsi dan method | `func`; bawaan (`console.log`, `print`, `len`) italic |
+| Class, interface, type, enum | `type`; tipe bawaan (`string`, `int`) italic |
+| String | `string` (pasir di Root dan Moss, hijau zaitun di Phosphor); escape (`\n`) dan regex `module`; `${` `}` `keyword` |
+| Angka, boolean, `null`, konstanta, enum member | `number` |
+| Properti | `property` |
+| Parameter | `hi`, paling terang, italic |
+| Operator | `operator`, abu-kehijauan sedang; tanda baca sama |
+| Decorator / annotation | `type` italic |
 
 Per file:
 
 | File | Periksa khusus |
 | --- | --- |
-| `sample.ts` | namespace `Units` `teal`; `@sealed`/`@logged` `amber` italic; regex `SKU_PATTERN` `teal`; generics `<T extends Entity>` `amber` |
-| `sample.js` | JSDoc: `@param` `violet`, `{string}` `amber`, nama parameter teks biasa; field privat `#tasks` |
-| `sample.tsx`, `sample.jsx` | tag HTML (`section`, `li`) `coral`; komponen (`Badge`, `TodoItem`) `amber`; atribut `amber` italic; kurung `{}` ekspresi `violet` |
+| `sample.ts` | namespace `Units` `module`; `@sealed`/`@logged` `type` italic; regex `SKU_PATTERN` `module`; generics `<T extends Entity>` `type` |
+| `sample.js` | JSDoc: `@param` `keyword`, `{string}` `type`, nama parameter teks biasa; field privat `#tasks` |
+| `sample.tsx`, `sample.jsx` | tag HTML (`section`, `li`) `tag`; komponen (`Badge`, `TodoItem`) `type`; atribut `type` italic; kurung `{}` ekspresi `keyword` |
 | `sample.html` | CSS di dalam `<style>` dan JavaScript di dalam `<script>` berwarna sama seperti di file `.css` dan `.js` |
-| `sample.css`, `sample.scss` | selector class `amber`, id `cyan`, pseudo `violet`, elemen `coral`; nama properti `mint`; nilai dan satuan `orange`; `@media`, `@mixin` `violet` |
-| `sample.json`, `sample.jsonc` | kunci `mint`, string `accent`, angka/boolean/null `orange`; komentar di JSONC italic |
-| `sample.md`, `sample.mdx` | heading hijau tebal; **bold** dan *italic* terang; tautan `cyan` bergaris bawah; kode `amber`; kutipan redup italic; penanda list `violet`; di MDX komponen `amber` |
-| `sample.py` | decorator `amber` italic; `self`/`cls` `violet` italic; docstring redup italic; f-string: kurung `{}` `violet` |
-| `Sample.java` | annotation `amber` italic; Javadoc; `package`/`import` path `teal`; enum constant `orange` |
-| `sample.go` | tipe bawaan (`string`, `float64`) `amber` italic; struct tag (raw string) `accent`; nama package `teal` |
-| `sample.rs` | macro (`println!`, `product!`) `cyan` tebal; lifetime `'a` `violet` italic; atribut `#[derive]` `amber` italic |
+| `sample.css`, `sample.scss` | selector class `type`, id `func`, pseudo `keyword`, elemen `tag`; nama properti `property`; nilai dan satuan `number`; `@media`, `@mixin` `keyword` |
+| `sample.json`, `sample.jsonc` | kunci `property`, string `string`, angka/boolean/null `number`; komentar di JSONC italic |
+| `sample.md`, `sample.mdx` | heading hijau tebal; **bold** dan *italic* terang; tautan `cyan` bergaris bawah; kode `string`; kutipan redup italic; penanda list `keyword`; di MDX komponen `type` |
+| `sample.py` | decorator `type` italic; `self`/`cls` `keyword` italic; docstring redup italic; f-string: kurung `{}` `keyword` |
+| `Sample.java` | annotation `type` italic; Javadoc; `package`/`import` path `module`; enum constant `number` |
+| `sample.go` | tipe bawaan (`string`, `float64`) `type` italic; struct tag (raw string) `string`; nama package `module` |
+| `sample.rs` | macro (`println!`, `product!`) `func` tebal; lifetime `'a` `keyword` italic; atribut `#[derive]` `type` italic |
 | `sample.php` | variabel `$x` teks biasa termasuk tanda `$`; atribut `#[Cached]`; PHPDoc; heredoc |
-| `sample.sql` | keyword `violet`; tipe data `amber` italic; fungsi (`SUM`, `COALESCE`) `cyan` italic |
-| `sample.yaml` | kunci `mint`; anchor `&defaults` dan alias `*defaults` `amber`; boolean dan angka `orange` |
-| `sample.xml` | tag `coral`; prefix namespace `inv:` `teal`; atribut `amber` italic; entity (`&amp;`) `teal`; CDATA |
-| `sample.sh` | perintah bawaan (`echo`, `printf`) `cyan` italic; variabel teks biasa; heredoc |
-| `Dockerfile` | instruksi (`FROM`, `RUN`) `violet`; string `accent` |
+| `sample.sql` | keyword `keyword`; tipe data `type` italic; fungsi (`SUM`, `COALESCE`) `func` italic |
+| `sample.yaml` | kunci `property`; anchor `&defaults` dan alias `*defaults` `type`; boolean dan angka `number` |
+| `sample.xml` | tag `tag`; prefix namespace `inv:` `module`; atribut `type` italic; entity (`&amp;`) `module`; CDATA |
+| `sample.sh` | perintah bawaan (`echo`, `printf`) `func` italic; variabel teks biasa; heredoc |
+| `Dockerfile` | instruksi (`FROM`, `RUN`) `keyword`; string `string` |
 
-**Tanda gagal:** dua kategori berdekatan sulit dibedakan (terutama properti `mint` terhadap teks biasa, dan `orange` terhadap `amber`); teks polos putih di tempat yang seharusnya berwarna; bahasa tertanam di HTML berwarna beda dari file aslinya. Kalau ada token yang salah warna, pakai langkah T0.5 dan catat scope TextMate-nya; scope itulah yang perlu ditambahkan ke `tokenRules`.
+**Tanda gagal:** dua kategori berdekatan sulit dibedakan (terutama `func` terhadap teks biasa di Phosphor, dan komentar terhadap teks biasa di Moss); teks polos putih di tempat yang seharusnya berwarna; bahasa tertanam di HTML berwarna beda dari file aslinya. Kalau ada token yang salah warna, pakai langkah T0.5 dan catat scope TextMate-nya; scope itulah yang perlu ditambahkan ke `tokenRules`.
 
 ## T5. Semantic highlighting
 
@@ -130,14 +130,14 @@ Per file:
 
 | Periksa di `sample.ts` | Harus terlihat (Inspect Tokens menampilkan `semantic token type`) |
 | --- | --- |
-| `Repository`, `Entity`, `Status`, `Id` | `class` / `interface` / `enum` / `type` → `amber` |
-| `T` pada `Repository<T>` | `typeParameter` → `amber` |
-| `save`, `find`, `main` | `method` / `function` → `cyan` |
-| `items`, `name`, `tags` | `property` → `mint` |
+| `Repository`, `Entity`, `Status`, `Id` | `class` / `interface` / `enum` / `type` → `type` |
+| `T` pada `Repository<T>` | `typeParameter` → `type` |
+| `save`, `find`, `main` | `method` / `function` → `func` |
+| `items`, `name`, `tags` | `property` → `property` |
 | `item`, `options`, `predicate` | `parameter` → terang, italic |
-| `Units` | `namespace` → `teal` |
-| `Status.Draft` | `enumMember` → `orange` |
-| `MAX_ITEMS`, `draft`, `result` (deklarasi `const`) | `variable.readonly` → `orange` |
+| `Units` | `namespace` → `module` |
+| `Status.Draft` | `enumMember` → `number` |
+| `MAX_ITEMS`, `draft`, `result` (deklarasi `const`) | `variable.readonly` → teks biasa |
 | `counter` (deklarasi `let`) | `variable` → teks biasa |
 | `Repository.instances` | modifier `static` → tebal |
 | `save` (method `async`) | modifier `async` → italic |
@@ -146,7 +146,7 @@ Per file:
 
 Lalu matikan dan nyalakan semantic highlighting bergantian pada file yang sama.
 
-**Tanda gagal:** warna satu token berubah menjadi warna kategori lain saat semantic dinyalakan (selain `const` lokal yang berubah dari teks biasa ke `orange`, dan itu disengaja); modifier tidak memberi gaya huruf; file tampak polos saat semantic dimatikan.
+**Tanda gagal:** warna satu token berubah menjadi warna kategori lain saat semantic dinyalakan (selain `const`, yang di deklarasinya berubah dari `number` ke teks biasa, dan itu disengaja); modifier tidak memberi gaya huruf; file tampak polos saat semantic dimatikan.
 
 Catatan: `*.declaration` sengaja tidak diberi gaya. `*.modification` (garis bawah) hanya dikirim oleh sebagian language server, mis. rust-analyzer untuk variabel `mut`.
 
@@ -185,7 +185,7 @@ Catatan: VS Code menyesuaikan warna teks terminal secara otomatis kalau `termina
 
 | Periksa | Harus terlihat | Tanda gagal |
 | --- | --- | --- |
-| Input | Latar lebih gelap dari widget, border terlihat, placeholder redup tetapi terbaca; saat fokus border `accent` | Batas input tidak terlihat |
+| Input | Latar sedikit lebih terang dari widget, border terlihat, placeholder redup tetapi terbaca; saat fokus border `accent` | Batas input tidak terlihat |
 | Match di editor | Semua match berlatar `amber` tipis dengan border samar; match aktif lebih kuat dengan border `amber` penuh; syntax di bawahnya tetap terbaca | Match aktif sama dengan yang lain |
 | Opsi | Klik `Aa`, `ab`, `.*`: tombol aktif berlatar hijau transparan dengan border `accent` | Opsi aktif tidak jelas |
 | Validasi | Nyalakan `.*` lalu ketik `(`: kotak pesan dengan border `coral` dan teks terbaca | Pesan error tidak terbaca |
@@ -237,7 +237,7 @@ Catatan: diff editor VS Code tidak punya warna "baris diubah"; perubahan tampil 
 | Baris eksekusi | Latar `amber` transparan, panah `amber` di gutter; kode di baris itu tetap terbaca | Baris eksekusi tertukar dengan hasil pencarian |
 | Status Bar | Berubah menjadi `amber` dengan teks gelap selama sesi debug | Tidak berubah |
 | Debug toolbar | Ikon lanjut hijau, langkah `cyan`, stop `coral`; latar `surface` dengan border | Toolbar menyatu dengan tab |
-| Variables, Watch | Nama `mint`, string hijau, angka dan boolean `orange`; nilai yang baru berubah berkedip `amber`. Tambahkan `item.price * 2` ke Watch | Nama dan nilai sewarna |
+| Variables, Watch | Nama `property`, string `string`, angka dan boolean `number`; nilai yang baru berubah berkedip `amber`. Tambahkan `item.price * 2` ke Watch | Nama dan nilai sewarna |
 | Call Stack | Frame aktif disorot; label status ("Paused on breakpoint") terbaca | – |
 | Nilai inline | Nyalakan `debug.inlineValues`: nilai redup di atas latar tipis di ujung baris | Nilai terlihat seperti kode |
 | Debug Console | Output `info`, `warn` (`amber`), `error` (`coral`); ketik `summary.total` di prompt | – |
@@ -249,7 +249,7 @@ Catatan: diff editor VS Code tidak punya warna "baris diubah"; perubahan tampil 
 
 | Periksa | Cara | Harus terlihat |
 | --- | --- | --- |
-| Suggest | Di baris baru dalam `main`, ketik `repo.` | Daftar berlatar `surface` dengan border dan bayangan; item terpilih hijau gelap dengan teks terang; huruf yang cocok `accent`; ikon simbol berwarna sesuai kategori (method `cyan`, properti `mint`, class `amber`) |
+| Suggest | Di baris baru dalam `main`, ketik `repo.` | Daftar berlatar `surface` dengan border dan bayangan; item terpilih hijau gelap dengan teks terang; huruf yang cocok `accent`; ikon simbol berwarna sesuai kategori (method `func`, properti `property`, class `type`) |
 | Detail | `Ctrl+Space` sekali lagi | Panel dokumentasi di samping, terbaca, terpisah dari daftar |
 | Parameter hints | Ketik `repo.save(` | Parameter aktif ditebalkan atau disorot |
 | Hover | Arahkan kursor ke `Repository` | Kotak `surface` berborder; kode di dalamnya ber-syntax highlight |
@@ -294,7 +294,7 @@ Tidak ada date picker bawaan di VS Code, jadi item itu tidak bisa diuji.
 3. **State:** pada satu list (Explorer), bandingkan berdampingan: hover, selected-fokus, selected-tidak-fokus, dan item nonaktif (mis. perintah menu yang tidak tersedia). Keempatnya harus berbeda.
 4. **Bukan hanya warna:** error dan warning di Problems punya ikon berbeda; status Git punya huruf; tab aktif punya garis; deprecated dicoret.
 5. **Simulasi buta warna (opsional):** di macOS, System Settings → Accessibility → Display → Color Filters. Periksa bahwa added/deleted dan error/warning tetap bisa dibedakan lewat huruf dan ikon.
-6. **High Contrast:** ganti tema ke "Dark High Contrast" lalu kembali. Tema HC bawaan harus tampil normal, dan NubiBuilds Dark kembali utuh. Tema ini tidak punya varian HC.
+6. **High Contrast:** ganti tema ke "Dark High Contrast" lalu kembali. Tema HC bawaan harus tampil normal, dan NubiShell kembali utuh. Tema ini tidak punya varian HC.
 
 ## T15. Gerbang akhir
 

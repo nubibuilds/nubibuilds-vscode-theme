@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+The extension is now called **NubiShell**. The extension ID is unchanged
+(`danaharliansyah.nubibuilds-dark`), so existing installs update as usual.
+
+- Three new themes replace the old ones: **NubiShell Root**, **NubiShell
+  Phosphor** and **NubiShell Moss**. Each has its own palette; the old themes
+  differed only in their backgrounds.
+- **NubiBuilds Dark**, **Dark Void** and **Dark Float** are gone. If one of them
+  was selected, choose a new theme with **Preferences: Color Theme**, and rename
+  any `[NubiBuilds Dark]` block in `workbench.colorCustomizations`.
+- Easier on the eyes: body text contrast drops from 13.5:1 to about 9.5–10:1, and
+  strings are no longer the brightest green on screen.
+- Keywords are green instead of violet.
+- The editor is now the lightest area; the side bar and bars are darker.
+- Punctuation and bracket pairs use calmer colours.
+- With semantic highlighting, local `const` variables read as plain text instead
+  of being coloured like numbers.
+
 ## 0.1.2 (2026-11-26)
 
 - README: install from the Visual Studio Marketplace (Extensions view, Quick Open

@@ -1,4 +1,4 @@
-// Contrast checks for NubiBuilds Dark.
+// Contrast checks for the NubiShell themes.
 // Reads the *built* theme JSON so the artefact itself is what gets verified.
 // Exits non-zero when any requirement fails.
 
@@ -117,7 +117,11 @@ const nameOf = (hex) => Object.entries(p).find(([, v]) => v === hex)?.[0] ?? hex
 // 1. Text colours on every surface
 // ---------------------------------------------------------------------------
 
-const syntaxColours = ['fg', 'hi', 'dim', 'violet', 'cyan', 'amber', 'orange', 'accent', 'teal', 'operator', 'mint', 'coral'];
+const syntaxColours = [
+  'fg', 'hi', 'dim', 'keyword', 'string', 'func', 'type', 'number', 'property', 'module', 'operator', 'tag',
+  // interface signals that also appear in code (headings, links, diff and log lines)
+  'accent', 'amber', 'cyan', 'coral',
+];
 const ansiText = {
   ansiRed: p.coral,
   ansiGreen: p.accent,
@@ -522,13 +526,13 @@ for (const [fg, bg] of [
 
 const categories = {
   comment: p.dim,
-  string: p.accent,
-  keyword: p.violet,
-  function: p.cyan,
-  type: p.amber,
-  property: p.mint,
+  string: p.string,
+  keyword: p.keyword,
+  function: p.func,
+  type: p.type,
+  property: p.property,
   variable: p.fg,
-  number: p.orange,
+  number: p.number,
 };
 const catNames = Object.keys(categories);
 for (let i = 0; i < catNames.length; i++) {

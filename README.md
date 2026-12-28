@@ -1,44 +1,48 @@
-# NubiBuilds Dark
+# NubiShell
 
-![NubiBuilds: a calm, green-tinted dark theme for VS Code, shown in its Dark, Dark Float and Dark Void variants](images/NubiBuilds_Cover.png)
+![NubiShell: three green terminal themes for VS Code, shown as Phosphor, Root and Moss](images/NubiShell_Cover.png)
 
-A dark colour theme for Visual Studio Code with a green-phosphor terminal look:
-a green-tinted dark background, one green accent, and four supporting colours
-that each have a fixed job.
+Three dark colour themes for Visual Studio Code with a green hacker-terminal
+look. Contrast is kept high enough to read comfortably and low enough not to
+glare during long sessions.
 
-The extension contains three dark themes that share one palette and differ only
-in how backgrounds are layered:
-
-| Theme | Backgrounds |
+| Theme | Character |
 | --- | --- |
-| **NubiBuilds Dark** | The editor is darkest; the side bar, panel and terminal are one step lighter; the bars are a third shade. |
-| **NubiBuilds Dark Void** | Everything uses the darkest background, like a terminal screen. Areas are separated by lines only. |
-| **NubiBuilds Dark Float** | The editor is raised to the side bar's shade. Selection, search and diff highlights are slightly weaker so that comments stay readable on the current line. |
+| **NubiShell Root** | The modern terminal. Keywords are green, strings are a warm sand, functions are cyan. Start here. |
+| **NubiShell Phosphor** | The classic green CRT. Code is told apart by shades of green; warm colours are kept for numbers, constants, warnings and errors. |
+| **NubiShell Moss** | A yellow-green on a lighter background. The softest of the three, for long sessions. |
+
+NubiShell was called **NubiBuilds Dark** up to version 0.1.2. The old themes
+(Dark, Dark Void and Dark Float) were replaced, so after updating you need to
+pick a theme again.
 
 There is no light theme and no High Contrast theme.
 
-Previews in 20 languages, plus the Void and Float variants, are in
+Previews in 20 languages, plus Phosphor and Moss, are in
 [images/README.md](images/README.md).
 
 ## Palette
 
-| Role | Colour | Used for |
-| --- | --- | --- |
-| Background | `#0a0e0b` | Editor |
-| Surface | `#0f1511` | Side bar, panel, terminal, floating widgets |
-| Bar | `#111813` | Activity bar, title bar, status bar, tab strip |
-| Text | `#cfdad2` | Default text and variables |
-| Bright text | `#e8f1ea` | Parameters, active and selected UI text |
-| Dim | `#8a9d8f` | Comments, punctuation, secondary text |
-| Accent green | `#62f08f` | Focus, cursor, active indicators, strings, success, added |
-| Amber | `#f0b45a` | Types, warnings, search matches, modified |
-| Cyan | `#7fd4ff` | Functions, links, information, renamed |
-| Coral | `#ff8a7a` | Errors, deleted, HTML tags |
-| Violet | `#b9a6ff` | Keywords, merge conflicts |
-| Orange | `#f79e6c` | Numbers, booleans, constants, enum members |
-| Mint | `#a8e0bd` | Object properties, CSS property names, JSON/YAML keys |
-| Teal | `#71e2c7` | Regular expressions, escapes, namespaces |
-
+| Role | Root | Phosphor | Moss | Used for |
+| --- | --- | --- | --- | --- |
+| Background | `#111916` | `#0c140e` | `#1b211a` | Editor |
+| Surface | `#0d1411` | `#0a110c` | `#171c16` | Side bar, panel, terminal, floating widgets |
+| Bar | `#0a100d` | `#080d09` | `#131812` | Activity bar, title bar, status bar, tab strip |
+| Text | `#b9c6be` | `#98c8a1` | `#c1c7b6` | Default text and variables |
+| Bright text | `#d3ddd6` | `#b3dfba` | `#d3d8c8` | Parameters, active and selected UI text |
+| Dim | `#8aa092` | `#759f7f` | `#9da893` | Comments, secondary text |
+| Accent | `#5fd08a` | `#58d67c` | `#a3c471` | Keywords, focus, cursor, active indicators, success, added |
+| String | `#dcc48a` | `#8fb562` | `#d7c18c` | Strings, inline code |
+| Function | `#74c3d8` | `#bfe6c3` | `#7cbfae` | Functions and methods |
+| Type | `#aecf5f` | `#5fcfb4` | `#d6d57c` | Classes, types, attributes, decorators |
+| Number | `#e59c6e` | `#d9b25c` | `#e2a077` | Numbers, booleans, constants, enum members |
+| Property | `#93d0b4` | `#b4d68c` | `#a3c598` | Object properties, CSS property names, JSON/YAML keys |
+| Module | `#5cc7b2` | `#4fbf9a` | `#86c3a0` | Namespaces, regular expressions, escapes |
+| Tag | `#e47f7d` | `#58d67c` | `#de928c` | HTML and XML tags |
+| Amber | `#e0b45c` | `#d9b25c` | `#dcb35f` | Warnings, search matches, modified |
+| Cyan | `#74c3d8` | `#6cc8c8` | `#7cb8c4` | Links, information, renamed |
+| Coral | `#e47f7d` | `#e08d72` | `#de928c` | Errors, deleted |
+| Violet | `#b5a4e3` | `#b3a3d6` | `#b9a8cf` | Merge conflicts |
 Colour is never the only signal. Comments, parameters, decorators and built-in
 symbols are italic; deprecated symbols are struck through; active tabs and
 panels carry an accent line; errors and warnings come with icons and squiggles.
@@ -48,7 +52,7 @@ panels carry an accent line; errors and warnings come with icons and squiggles.
 From the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=danaharliansyah.nubibuilds-dark):
 
 - In VS Code, open the Extensions view (`Ctrl+Shift+X`, or `Cmd+Shift+X` on macOS),
-  search for **NubiBuilds Dark** and click **Install**.
+  search for **NubiShell** and click **Install**.
 - Or open Quick Open (`Ctrl+P`, or `Cmd+P` on macOS), paste this command and press
   Enter:
 
@@ -70,11 +74,11 @@ code --install-extension nubibuilds-dark-<version>.vsix
 ```
 
 Then open the Command Palette, run **Preferences: Color Theme** and choose
-**NubiBuilds Dark**, **NubiBuilds Dark Void** or **NubiBuilds Dark Float**. Or set it in `settings.json`:
+**NubiShell Root**, **NubiShell Phosphor** or **NubiShell Moss**. Or set it in `settings.json`:
 
 ```jsonc
 {
-  "workbench.colorTheme": "NubiBuilds Dark"
+  "workbench.colorTheme": "NubiShell Root"
 }
 ```
 
@@ -97,7 +101,7 @@ Then open the Command Palette, run **Preferences: Color Theme** and choose
 All colours are defined once, in `scripts/build-theme.mjs`. The three theme
 files in `themes/` are generated from it; do not edit them by hand. Each
 command below runs for all three themes. To work on one, set `NUBI_VARIANT` to
-`dark`, `void` or `float`.
+`root`, `phosphor` or `moss`.
 
 ```sh
 npm run build     # regenerate the three files in themes/

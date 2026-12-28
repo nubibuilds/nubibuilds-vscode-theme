@@ -12,11 +12,11 @@
   "editor.renderWhitespace": "boundary",
 
   // Workbench
-  "workbench.colorTheme": "NubiBuilds Dark",
+  "workbench.colorTheme": "NubiShell Root",
   "workbench.editor.highlightModifiedTabs": true,
   "workbench.colorCustomizations": {
-    "[NubiBuilds Dark]": {
-      "editor.selectionBackground": "#62f08f26"
+    "[NubiShell Root]": {
+      "editor.selectionBackground": "#5fd08a26"
     }
   },
 

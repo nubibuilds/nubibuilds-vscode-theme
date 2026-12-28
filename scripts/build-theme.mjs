@@ -1,5 +1,5 @@
-// Single source of truth for the NubiBuilds Dark theme.
-// Every colour lives in `palette`; every tunable transparency lives in `alpha`.
+// Single source of truth for the NubiShell themes.
+// Every colour lives in `palettes`; every tunable transparency lives in `alphas`.
 // Run `npm run build` to regenerate the three theme files in themes/.
 
 import { execFileSync } from 'node:child_process';
@@ -8,17 +8,18 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-// Three themes are generated from the same palette. NUBI_VARIANT selects one;
-// running this script without it builds all three.
-//   dark  editor = bg; side bar, panel, terminal = surface; bars = bar
-//   void  every area uses bg (flat, like a terminal screen)
-//   float the editor also uses surface; the current line moves up to hover
+// Three themes share every rule in this file and differ only in palette and in
+// the strength of the transparent layers. NUBI_VARIANT selects one; running
+// this script without it builds all three.
+//   root      modern hacker terminal: green keywords, sand strings
+//   phosphor  classic CRT: greens only; warm colours mean numbers or trouble
+//   moss      yellow-green on a lighter background, the softest of the three
 export const VARIANTS = {
-  dark: { name: 'NubiBuilds Dark', file: 'nubibuilds-dark-color-theme.json' },
-  void: { name: 'NubiBuilds Dark Void', file: 'nubibuilds-dark-void-color-theme.json' },
-  float: { name: 'NubiBuilds Dark Float', file: 'nubibuilds-dark-float-color-theme.json' },
+  root: { name: 'NubiShell Root', file: 'nubishell-root-color-theme.json' },
+  phosphor: { name: 'NubiShell Phosphor', file: 'nubishell-phosphor-color-theme.json' },
+  moss: { name: 'NubiShell Moss', file: 'nubishell-moss-color-theme.json' },
 };
-export const VARIANT = process.env.NUBI_VARIANT ?? 'dark';
+export const VARIANT = process.env.NUBI_VARIANT ?? 'root';
 if (!(VARIANT in VARIANTS)) throw new Error(`Unknown NUBI_VARIANT "${VARIANT}"`);
 export const THEME_PATH = resolve(ROOT, 'themes', VARIANTS[VARIANT].file);
 
@@ -26,99 +27,231 @@ export const THEME_PATH = resolve(ROOT, 'themes', VARIANTS[VARIANT].file);
 // Palette
 // ---------------------------------------------------------------------------
 
-export const palette = {
-  // Base colours (from the NubiBuilds site; do not change)
-  bg: '#0a0e0b',
-  surface: '#0f1511',
-  bar: '#111813',
-  hover: '#141d17',
-  line: '#223027',
-  fg: '#cfdad2',
-  hi: '#e8f1ea',
-  dim: '#8a9d8f',
-  accent: '#62f08f',
-  amber: '#f0b45a',
-  cyan: '#7fd4ff',
-  coral: '#ff8a7a',
-  violet: '#b9a6ff',
-
-  // Derived colours
-  orange: '#f79e6c',
-  mint: '#a8e0bd',
-  teal: '#71e2c7',
-  operator: '#9db0a2',
-  // Tuned from #6f8375: must reach 4.5:1 on `hover` (inlay hints, inline values).
-  muted: '#768b7c',
-  faint: '#5d6f62',
-  // Tuned from #4a6a56: must reach 3:1 on `hover` (secondary button border).
-  borderStrong: '#4f715c',
-  selectionList: '#183220',
-  selectionListInactive: '#122217',
-
-  // ANSI-only colours
-  blue: '#6c9ef8',
-  redBright: '#ffb0a4',
-  greenBright: '#9af7b8',
-  yellowBright: '#f7cf8e',
-  blueBright: '#9dbdff',
-  magentaBright: '#d3c7ff',
-  cyanBright: '#b3e6ff',
-
-  // Added: widget drop shadows need something darker than `bg`, the darkest
-  // palette colour. Only ever used with alpha.
-  shadow: '#000000',
+// Notes that hold for all three palettes:
+// - `bg` is the lightest area; the side bar (`surface`) and bars (`bar`) recede.
+// - `muted` must reach 4.5:1 on `hover` (inlay hints, inline values).
+// - `borderStrong` must reach 3:1 on `hover` (secondary button border).
+// - `dim` (comments) must reach 4.5:1 on top of every transparent layer.
+export const palettes = {
+  root: {
+    // Surfaces and text
+    bg: '#111916',
+    surface: '#0d1411',
+    bar: '#0a100d',
+    hover: '#18221d',
+    line: '#26332c',
+    fg: '#b9c6be',
+    hi: '#d3ddd6',
+    dim: '#8aa092',
+    muted: '#798d80',
+    faint: '#607267',
+    borderStrong: '#5e7065',
+    selectionList: '#1a322a',
+    selectionListInactive: '#14231e',
+    // Interface signals: focus, warning, information, error, conflict
+    accent: '#5fd08a',
+    amber: '#e0b45c',
+    cyan: '#74c3d8',
+    coral: '#e47f7d',
+    violet: '#b5a4e3',
+    orange: '#e59c6e',
+    teal: '#5cc7b2',
+    // Syntax roles
+    keyword: '#5fd08a',
+    string: '#dcc48a',
+    func: '#74c3d8',
+    type: '#aecf5f',
+    number: '#e59c6e',
+    property: '#93d0b4',
+    module: '#5cc7b2',
+    operator: '#91a698',
+    tag: '#e47f7d',
+    // ANSI-only colours
+    blue: '#7fa8ec',
+    redBright: '#f0a9a6',
+    greenBright: '#8fe3ae',
+    yellowBright: '#ecd08f',
+    blueBright: '#a9c4f3',
+    magentaBright: '#d0c4ef',
+    cyanBright: '#a6dcea',
+    // Widget drop shadows, only ever used with alpha
+    shadow: '#000000',
+  },
+  phosphor: {
+    // Surfaces and text
+    bg: '#0c140e',
+    surface: '#0a110c',
+    bar: '#080d09',
+    hover: '#122017',
+    line: '#1f3325',
+    fg: '#98c8a1',
+    hi: '#b3dfba',
+    dim: '#759f7f',
+    muted: '#688e71',
+    faint: '#52735a',
+    borderStrong: '#507158',
+    selectionList: '#15301d',
+    selectionListInactive: '#102115',
+    // Interface signals: focus, warning, information, error, conflict
+    accent: '#58d67c',
+    amber: '#d9b25c',
+    cyan: '#6cc8c8',
+    coral: '#e08d72',
+    violet: '#b3a3d6',
+    orange: '#dfa06a',
+    teal: '#4fbf9a',
+    // Syntax roles
+    keyword: '#58d67c',
+    string: '#8fb562',
+    func: '#bfe6c3',
+    type: '#5fcfb4',
+    number: '#d9b25c',
+    property: '#b4d68c',
+    module: '#4fbf9a',
+    operator: '#7ba685',
+    tag: '#58d67c',
+    // ANSI-only colours
+    blue: '#7ba6d8',
+    redBright: '#edb09b',
+    greenBright: '#8ce8a5',
+    yellowBright: '#e8cd8e',
+    blueBright: '#a5c3e6',
+    magentaBright: '#cfc4e6',
+    cyanBright: '#a3dfdf',
+    // Widget drop shadows, only ever used with alpha
+    shadow: '#000000',
+  },
+  moss: {
+    // Surfaces and text
+    bg: '#1b211a',
+    surface: '#171c16',
+    bar: '#131812',
+    hover: '#232a21',
+    line: '#323b2f',
+    fg: '#c1c7b6',
+    hi: '#d3d8c8',
+    dim: '#9da893',
+    muted: '#889380',
+    faint: '#6e7867',
+    borderStrong: '#6c7665',
+    selectionList: '#2c3728',
+    selectionListInactive: '#222a1f',
+    // Interface signals: focus, warning, information, error, conflict
+    accent: '#a3c471',
+    amber: '#dcb35f',
+    cyan: '#7cb8c4',
+    coral: '#de928c',
+    violet: '#b9a8cf',
+    orange: '#e2a077',
+    teal: '#86c3a0',
+    // Syntax roles
+    keyword: '#a3c471',
+    string: '#d7c18c',
+    func: '#7cbfae',
+    type: '#d6d57c',
+    number: '#e2a077',
+    property: '#a3c598',
+    module: '#86c3a0',
+    operator: '#a3ae98',
+    tag: '#de928c',
+    // ANSI-only colours
+    blue: '#8fabd6',
+    redBright: '#ebb8b3',
+    greenBright: '#c0da98',
+    yellowBright: '#e9d093',
+    blueBright: '#b3c6e3',
+    magentaBright: '#d3c8e0',
+    cyanBright: '#aad3db',
+    // Widget drop shadows, only ever used with alpha
+    shadow: '#000000',
+  },
 };
+export const palette = palettes[VARIANT];
 
-// Transparent layers that sit on top of code. Tuned so that every syntax
-// colour keeps >= 4.5:1 on top of them (see scripts/check-contrast.mjs).
-export const alpha = {
-  selection: 0.15,
-  selectionInactive: 0.1,
-  wordHighlight: 0.12,
-  find: 0.1,
-  findActive: 0.17,
-  bracket: 0.14,
-  linked: 0.16,
-  snippet: 0.14,
-  diffLine: 0.09,
-  diffText: 0.06, // stacks on top of diffLine
-  debugLine: 0.16,
-  focusedFrame: 0.12,
-  mergeContent: 0.12,
-  mergeChange: 0.1,
-  mergeChangeWord: 0.08, // stacks on top of mergeChange
-  mergeBase: 0.1,
-  mergeBaseWord: 0.08, // stacks on top of mergeBase
-  mergeInput1: 0.14,
-  mergeInput2: 0.14,
-  commentRange: 0.14,
-};
-
-// Float raises the current line to `hover`, the lightest background, so every
-// layer that can sit on that line is weakened until comments keep 4.5:1.
-if (VARIANT === 'float') {
-  Object.assign(alpha, {
-    selection: 0.115, // 0.12 lands on 4.49:1 once rounded to a hex byte
+// Transparent layers that sit on top of code. Tuned per theme so that every
+// syntax colour keeps >= 4.5:1 on top of them, also on the current line (see
+// scripts/check-contrast.mjs).
+const alphas = {
+  root: {
+    selection: 0.115,
+    selectionInactive: 0.08,
     wordHighlight: 0.11,
+    hoverHighlight: 0.11,
     find: 0.08,
-    findActive: 0.13,
+    findActive: 0.12,
+    symbol: 0.11,
     bracket: 0.11,
-    linked: 0.14,
-    snippet: 0.12,
-    diffLine: 0.07,
-    diffText: 0.05,
-    debugLine: 0.13,
+    linked: 0.12,
+    snippet: 0.115,
+    diffLine: 0.075,
+    diffText: 0.04, // stacks on top of diffLine
+    debugLine: 0.12,
     focusedFrame: 0.11,
     mergeContent: 0.11,
     mergeChange: 0.08,
-    mergeChangeWord: 0.06,
+    mergeChangeWord: 0.04, // stacks on top of mergeChange
     mergeBase: 0.09,
-    mergeBaseWord: 0.07,
+    mergeBaseWord: 0.06, // stacks on top of mergeBase
     mergeInput1: 0.11,
-    mergeInput2: 0.12,
+    mergeInput2: 0.115,
+    mergeConflict: 0.12,
+    uncoveredBranch: 0.14,
     commentRange: 0.11,
-  });
-}
+  },
+  phosphor: {
+    selection: 0.1,
+    selectionInactive: 0.075,
+    wordHighlight: 0.1,
+    hoverHighlight: 0.1,
+    find: 0.075,
+    findActive: 0.11,
+    symbol: 0.1,
+    bracket: 0.1,
+    linked: 0.115,
+    snippet: 0.1,
+    diffLine: 0.065,
+    diffText: 0.035, // stacks on top of diffLine
+    debugLine: 0.11,
+    focusedFrame: 0.1,
+    mergeContent: 0.1,
+    mergeChange: 0.07,
+    mergeChangeWord: 0.035, // stacks on top of mergeChange
+    mergeBase: 0.08,
+    mergeBaseWord: 0.05, // stacks on top of mergeBase
+    mergeInput1: 0.1,
+    mergeInput2: 0.1,
+    mergeConflict: 0.115,
+    uncoveredBranch: 0.125,
+    commentRange: 0.1,
+  },
+  moss: {
+    selection: 0.125,
+    selectionInactive: 0.09,
+    wordHighlight: 0.12,
+    hoverHighlight: 0.12,
+    find: 0.09,
+    findActive: 0.13,
+    symbol: 0.12,
+    bracket: 0.12,
+    linked: 0.125,
+    snippet: 0.13,
+    diffLine: 0.08,
+    diffText: 0.045, // stacks on top of diffLine
+    debugLine: 0.13,
+    focusedFrame: 0.12,
+    mergeContent: 0.12,
+    mergeChange: 0.08,
+    mergeChangeWord: 0.045, // stacks on top of mergeChange
+    mergeBase: 0.09,
+    mergeBaseWord: 0.05, // stacks on top of mergeBase
+    mergeInput1: 0.12,
+    mergeInput2: 0.13,
+    mergeConflict: 0.125,
+    uncoveredBranch: 0.14,
+    commentRange: 0.12,
+  },
+};
+export const alpha = alphas[VARIANT];
 
 export function withAlpha(hex, a) {
   const byte = Math.round(Math.min(1, Math.max(0, a)) * 255);
@@ -159,7 +292,7 @@ export const workbenchColors = {
     'textCodeBlock.background': p.hover,
     'textBlockQuote.background': p.surface,
     'textBlockQuote.border': p.borderStrong,
-    'textPreformat.foreground': p.amber,
+    'textPreformat.foreground': p.string,
     'textPreformat.background': p.hover,
     'textPreformat.border': p.line,
     'textSeparator.foreground': p.line,
@@ -329,7 +462,7 @@ export const workbenchColors = {
     'statusBarItem.warningHoverForeground': p.bg,
     'statusBarItem.prominentBackground': p.line,
     'statusBarItem.prominentForeground': p.hi,
-    'statusBarItem.prominentHoverBackground': p.borderStrong,
+    'statusBarItem.prominentHoverBackground': p.selectionList,
     'statusBarItem.prominentHoverForeground': p.hi,
     'statusBarItem.offlineBackground': p.hover,
     'statusBarItem.offlineForeground': p.amber,
@@ -475,11 +608,11 @@ export const workbenchColors = {
     'editorCursor.background': p.bg,
     'editorMultiCursor.primary.foreground': p.accent,
     'editorMultiCursor.primary.background': p.bg,
-    'editorMultiCursor.secondary.foreground': p.mint,
+    'editorMultiCursor.secondary.foreground': p.property,
     'editorMultiCursor.secondary.background': p.bg,
-    'editor.lineHighlightBackground': p.surface,
-    'editor.lineHighlightBorder': t(p.surface, 0), // explicitly no border
-    'editor.inactiveLineHighlightBackground': t(p.surface, 0.6),
+    'editor.lineHighlightBackground': p.hover,
+    'editor.lineHighlightBorder': t(p.hover, 0), // explicitly no border
+    'editor.inactiveLineHighlightBackground': t(p.hover, 0.6),
     'editor.selectionBackground': t(p.accent, alpha.selection),
     'editor.inactiveSelectionBackground': t(p.accent, alpha.selectionInactive),
     'editor.selectionHighlightBackground': t(p.accent, 0.1),
@@ -495,9 +628,9 @@ export const workbenchColors = {
     'editor.findMatchHighlightBackground': t(p.amber, alpha.find),
     'editor.findMatchHighlightBorder': t(p.amber, 0.45),
     'editor.findRangeHighlightBackground': t(p.cyan, 0.08),
-    'editor.hoverHighlightBackground': t(p.cyan, 0.12),
+    'editor.hoverHighlightBackground': t(p.cyan, alpha.hoverHighlight),
     'editor.rangeHighlightBackground': t(p.accent, 0.07),
-    'editor.symbolHighlightBackground': t(p.amber, 0.14),
+    'editor.symbolHighlightBackground': t(p.amber, alpha.symbol),
     'editorBracketMatch.background': t(p.accent, alpha.bracket),
     'editorBracketMatch.border': p.accent,
     'editorLink.activeForeground': p.cyan,
@@ -521,8 +654,8 @@ export const workbenchColors = {
     'editor.snippetTabstopHighlightBackground': t(p.cyan, alpha.snippet),
     'editor.snippetTabstopHighlightBorder': t(p.cyan, 0.5),
     'editor.snippetFinalTabstopHighlightBorder': p.accent,
-    // Must not be opaque; line at 42% over bg composites to ~`hover`.
-    'editor.foldBackground': t(p.line, 0.42),
+    // Must not be opaque; line at 36% over bg composites to ~`hover`.
+    'editor.foldBackground': t(p.line, 0.36),
     'editor.foldPlaceholderForeground': p.muted,
     'editorUnicodeHighlight.border': p.amber,
     'editorUnicodeHighlight.background': t(p.amber, 0.1),
@@ -584,25 +717,25 @@ export const workbenchColors = {
     'editorInfo.foreground': p.cyan,
     'editorHint.foreground': p.muted,
     'editorUnnecessaryCode.opacity': t(p.bg, 0.66), // only the alpha channel is used
-    'editorBracketHighlight.foreground1': p.amber,
-    'editorBracketHighlight.foreground2': p.violet,
-    'editorBracketHighlight.foreground3': p.cyan,
-    'editorBracketHighlight.foreground4': p.accent,
-    'editorBracketHighlight.foreground5': p.orange,
-    'editorBracketHighlight.foreground6': p.teal,
+    'editorBracketHighlight.foreground1': p.operator,
+    'editorBracketHighlight.foreground2': p.type,
+    'editorBracketHighlight.foreground3': p.func,
+    'editorBracketHighlight.foreground4': p.property,
+    'editorBracketHighlight.foreground5': p.accent,
+    'editorBracketHighlight.foreground6': p.module,
     'editorBracketHighlight.unexpectedBracket.foreground': p.coral,
-    'editorBracketPairGuide.background1': t(p.amber, 0.3),
-    'editorBracketPairGuide.background2': t(p.violet, 0.3),
-    'editorBracketPairGuide.background3': t(p.cyan, 0.3),
-    'editorBracketPairGuide.background4': t(p.accent, 0.3),
-    'editorBracketPairGuide.background5': t(p.orange, 0.3),
-    'editorBracketPairGuide.background6': t(p.teal, 0.3),
-    'editorBracketPairGuide.activeBackground1': t(p.amber, 0.75),
-    'editorBracketPairGuide.activeBackground2': t(p.violet, 0.75),
-    'editorBracketPairGuide.activeBackground3': t(p.cyan, 0.75),
-    'editorBracketPairGuide.activeBackground4': t(p.accent, 0.75),
-    'editorBracketPairGuide.activeBackground5': t(p.orange, 0.75),
-    'editorBracketPairGuide.activeBackground6': t(p.teal, 0.75),
+    'editorBracketPairGuide.background1': t(p.operator, 0.3),
+    'editorBracketPairGuide.background2': t(p.type, 0.3),
+    'editorBracketPairGuide.background3': t(p.func, 0.3),
+    'editorBracketPairGuide.background4': t(p.property, 0.3),
+    'editorBracketPairGuide.background5': t(p.accent, 0.3),
+    'editorBracketPairGuide.background6': t(p.module, 0.3),
+    'editorBracketPairGuide.activeBackground1': t(p.operator, 0.75),
+    'editorBracketPairGuide.activeBackground2': t(p.type, 0.75),
+    'editorBracketPairGuide.activeBackground3': t(p.func, 0.75),
+    'editorBracketPairGuide.activeBackground4': t(p.property, 0.75),
+    'editorBracketPairGuide.activeBackground5': t(p.accent, 0.75),
+    'editorBracketPairGuide.activeBackground6': t(p.module, 0.75),
     'editorMarkerNavigation.background': p.surface,
     'editorMarkerNavigationError.background': p.coral,
     'editorMarkerNavigationError.headerBackground': t(p.coral, 0.14),
@@ -693,7 +826,7 @@ export const workbenchColors = {
     'mergeEditor.conflict.handledFocused.border': p.accent,
     'mergeEditor.conflict.handled.minimapOverViewRuler': p.accent,
     'mergeEditor.conflict.unhandled.minimapOverViewRuler': p.amber,
-    'mergeEditor.conflictingLines.background': t(p.violet, 0.14),
+    'mergeEditor.conflictingLines.background': t(p.violet, alpha.mergeConflict),
     'mergeEditor.conflict.input1.background': t(p.accent, alpha.mergeInput1),
     'mergeEditor.conflict.input2.background': t(p.cyan, alpha.mergeInput2),
     'inlineEdit.originalBackground': t(p.coral, 0.08),
@@ -744,7 +877,7 @@ export const workbenchColors = {
     'terminal.findMatchBorder': p.amber,
     'terminal.findMatchHighlightBackground': t(p.amber, alpha.find),
     'terminal.findMatchHighlightBorder': t(p.amber, 0.45),
-    'terminal.hoverHighlightBackground': t(p.cyan, 0.12),
+    'terminal.hoverHighlightBackground': t(p.cyan, alpha.hoverHighlight),
     'terminal.initialHintForeground': p.muted,
     'terminalCommandDecoration.defaultBackground': p.muted,
     'terminalCommandDecoration.successBackground': p.accent,
@@ -803,13 +936,13 @@ export const workbenchColors = {
     'editor.inlineValuesBackground': p.hover,
     'debugExceptionWidget.background': p.surface,
     'debugExceptionWidget.border': p.coral,
-    'debugTokenExpression.name': p.mint,
+    'debugTokenExpression.name': p.property,
     'debugTokenExpression.value': p.fg,
-    'debugTokenExpression.string': p.accent,
-    'debugTokenExpression.number': p.orange,
-    'debugTokenExpression.boolean': p.orange,
+    'debugTokenExpression.string': p.string,
+    'debugTokenExpression.number': p.number,
+    'debugTokenExpression.boolean': p.number,
     'debugTokenExpression.error': p.coral,
-    'debugTokenExpression.type': p.amber,
+    'debugTokenExpression.type': p.type,
     'debugView.exceptionLabelForeground': p.bg,
     'debugView.exceptionLabelBackground': p.coral,
     'debugView.stateLabelForeground': p.hi,
@@ -850,38 +983,38 @@ export const workbenchColors = {
   },
 
   'Symbol icons': {
-    'symbolIcon.arrayForeground': p.amber,
-    'symbolIcon.booleanForeground': p.orange,
-    'symbolIcon.classForeground': p.amber,
-    'symbolIcon.colorForeground': p.orange,
-    'symbolIcon.constantForeground': p.orange,
-    'symbolIcon.constructorForeground': p.cyan,
-    'symbolIcon.enumeratorForeground': p.amber,
-    'symbolIcon.enumeratorMemberForeground': p.orange,
-    'symbolIcon.eventForeground': p.violet,
-    'symbolIcon.fieldForeground': p.mint,
+    'symbolIcon.arrayForeground': p.type,
+    'symbolIcon.booleanForeground': p.number,
+    'symbolIcon.classForeground': p.type,
+    'symbolIcon.colorForeground': p.number,
+    'symbolIcon.constantForeground': p.number,
+    'symbolIcon.constructorForeground': p.func,
+    'symbolIcon.enumeratorForeground': p.type,
+    'symbolIcon.enumeratorMemberForeground': p.number,
+    'symbolIcon.eventForeground': p.keyword,
+    'symbolIcon.fieldForeground': p.property,
     'symbolIcon.fileForeground': p.fg,
     'symbolIcon.folderForeground': p.fg,
-    'symbolIcon.functionForeground': p.cyan,
-    'symbolIcon.interfaceForeground': p.amber,
-    'symbolIcon.keyForeground': p.mint,
-    'symbolIcon.keywordForeground': p.violet,
-    'symbolIcon.methodForeground': p.cyan,
-    'symbolIcon.moduleForeground': p.teal,
-    'symbolIcon.namespaceForeground': p.teal,
-    'symbolIcon.nullForeground': p.orange,
-    'symbolIcon.numberForeground': p.orange,
-    'symbolIcon.objectForeground': p.amber,
+    'symbolIcon.functionForeground': p.func,
+    'symbolIcon.interfaceForeground': p.type,
+    'symbolIcon.keyForeground': p.property,
+    'symbolIcon.keywordForeground': p.keyword,
+    'symbolIcon.methodForeground': p.func,
+    'symbolIcon.moduleForeground': p.module,
+    'symbolIcon.namespaceForeground': p.module,
+    'symbolIcon.nullForeground': p.number,
+    'symbolIcon.numberForeground': p.number,
+    'symbolIcon.objectForeground': p.type,
     'symbolIcon.operatorForeground': p.operator,
-    'symbolIcon.packageForeground': p.teal,
-    'symbolIcon.propertyForeground': p.mint,
+    'symbolIcon.packageForeground': p.module,
+    'symbolIcon.propertyForeground': p.property,
     'symbolIcon.referenceForeground': p.fg,
     'symbolIcon.snippetForeground': p.dim,
-    'symbolIcon.stringForeground': p.accent,
-    'symbolIcon.structForeground': p.amber,
+    'symbolIcon.stringForeground': p.string,
+    'symbolIcon.structForeground': p.type,
     'symbolIcon.textForeground': p.fg,
-    'symbolIcon.typeParameterForeground': p.amber,
-    'symbolIcon.unitForeground': p.orange,
+    'symbolIcon.typeParameterForeground': p.type,
+    'symbolIcon.unitForeground': p.number,
     'symbolIcon.variableForeground': p.fg,
   },
 
@@ -983,7 +1116,7 @@ export const workbenchColors = {
     'notebook.focusedEditorBorder': p.accent,
     'notebook.outputContainerBackgroundColor': p.bg,
     'notebook.outputContainerBorderColor': p.line,
-    'notebook.symbolHighlightBackground': t(p.amber, 0.14),
+    'notebook.symbolHighlightBackground': t(p.amber, alpha.symbol),
     'notebookStatusSuccessIcon.foreground': p.accent,
     'notebookStatusErrorIcon.foreground': p.coral,
     'notebookStatusRunningIcon.foreground': p.cyan,
@@ -1015,7 +1148,7 @@ export const workbenchColors = {
     'testing.uncoveredBackground': t(p.coral, alpha.diffLine),
     'testing.uncoveredBorder': t(p.coral, 0.4),
     'testing.uncoveredGutterBackground': t(p.coral, 0.5),
-    'testing.uncoveredBranchBackground': t(p.coral, 0.16),
+    'testing.uncoveredBranchBackground': t(p.coral, alpha.uncoveredBranch),
     'testing.coverCountBadgeBackground': p.line,
     'testing.coverCountBadgeForeground': p.hi,
     'charts.foreground': p.fg,
@@ -1075,7 +1208,7 @@ export const tokenRules = [
     'string.quoted.docstring',
     'string.quoted.docstring punctuation.definition.string',
   ]),
-  rule('Doc comment tags', p.violet, 'italic', [
+  rule('Doc comment tags', p.keyword, 'italic', [
     'storage.type.class.jsdoc',
     'punctuation.definition.block.tag.jsdoc',
     'keyword.other.documentation',
@@ -1091,7 +1224,7 @@ export const tokenRules = [
     'comment.block.javadoc variable.parameter',
     'comment.block.documentation variable.parameter',
   ]),
-  rule('Doc comment types', p.amber, 'italic', [
+  rule('Doc comment types', p.type, 'italic', [
     'entity.name.type.instance.jsdoc',
     'comment.block.documentation entity.name.type',
   ]),
@@ -1112,13 +1245,13 @@ export const tokenRules = [
     'constant.other.table-name.sql',
   ]),
   rule('Parameters', p.hi, 'italic', ['variable.parameter', 'meta.parameter variable.other.readwrite']),
-  rule('Language variables (this, self, super)', p.violet, 'italic', [
+  rule('Language variables (this, self, super)', p.keyword, 'italic', [
     'variable.language',
     'variable.parameter.function.language.special',
     'variable.language.special.self',
     'keyword.other.this',
   ]),
-  rule('Object properties', p.mint, '', [
+  rule('Object properties', p.property, '', [
     'variable.other.property',
     'variable.other.object.property',
     'variable.other.member',
@@ -1129,7 +1262,7 @@ export const tokenRules = [
   ]),
 
   // --- Keywords -----------------------------------------------------------
-  rule('Keywords and storage', p.violet, '', [
+  rule('Keywords and storage', p.keyword, '', [
     'keyword',
     'storage',
     'storage.type',
@@ -1147,7 +1280,7 @@ export const tokenRules = [
     'punctuation.definition.keyword',
   ]),
   rule('Operators', p.operator, '', ['keyword.operator', 'storage.type.function.arrow', 'punctuation.separator.pipe']),
-  rule('Punctuation and delimiters', p.dim, '', [
+  rule('Punctuation and delimiters', p.operator, '', [
     'punctuation',
     'meta.brace',
     'punctuation.definition.tag',
@@ -1155,7 +1288,7 @@ export const tokenRules = [
   ]),
 
   // --- Functions ----------------------------------------------------------
-  rule('Functions and methods', p.cyan, '', [
+  rule('Functions and methods', p.func, '', [
     'entity.name.function',
     'entity.name.function.member',
     'entity.name.method',
@@ -1164,10 +1297,10 @@ export const tokenRules = [
     'entity.name.command',
     'support.function.go',
   ]),
-  rule('Macros', p.cyan, 'bold', ['entity.name.function.macro', 'support.macro', 'entity.name.function.preprocessor']),
+  rule('Macros', p.func, 'bold', ['entity.name.function.macro', 'support.macro', 'entity.name.function.preprocessor']),
 
   // --- Types --------------------------------------------------------------
-  rule('Classes, interfaces, types, enums', p.amber, '', [
+  rule('Classes, interfaces, types, enums', p.type, '', [
     'entity.name.type',
     'entity.name.type.class',
     'entity.name.type.interface',
@@ -1186,7 +1319,7 @@ export const tokenRules = [
     'entity.name.type.anchor.yaml',
     'variable.other.alias.yaml',
   ]),
-  rule('Namespaces and modules', p.teal, '', [
+  rule('Namespaces and modules', p.module, '', [
     'entity.name.namespace',
     'entity.name.module',
     'entity.name.type.namespace',
@@ -1202,7 +1335,7 @@ export const tokenRules = [
   ]),
 
   // --- Constants ----------------------------------------------------------
-  rule('Constants, numbers, booleans, enum members', p.orange, '', [
+  rule('Constants, numbers, booleans, enum members', p.number, '', [
     'constant',
     'constant.numeric',
     'constant.language',
@@ -1217,14 +1350,14 @@ export const tokenRules = [
   ]),
 
   // --- Strings ------------------------------------------------------------
-  rule('Strings and template literals', p.accent, '', [
+  rule('Strings and template literals', p.string, '', [
     'string',
     'string.quoted',
     'string.template',
     'string.unquoted',
     'punctuation.definition.string',
   ]),
-  rule('Escapes and regular expressions', p.teal, '', [
+  rule('Escapes and regular expressions', p.module, '', [
     'constant.character.escape',
     'constant.character.entity',
     'punctuation.definition.entity',
@@ -1240,7 +1373,7 @@ export const tokenRules = [
     'keyword.other.back-reference.regexp',
     'constant.other.placeholder',
   ]),
-  rule('Template expression braces', p.violet, '', [
+  rule('Template expression braces', p.keyword, '', [
     'punctuation.definition.template-expression',
     'punctuation.section.embedded',
     'punctuation.definition.interpolation',
@@ -1249,8 +1382,8 @@ export const tokenRules = [
   ]),
 
   // --- Built-in / support symbols (category colour + italic) -------------
-  rule('Built-in functions', p.cyan, 'italic', ['support.function', 'support.function.builtin', 'support.function.magic']),
-  rule('Built-in classes and types', p.amber, 'italic', [
+  rule('Built-in functions', p.func, 'italic', ['support.function', 'support.function.builtin', 'support.function.magic']),
+  rule('Built-in classes and types', p.type, 'italic', [
     'support.class',
     'support.type',
     'support.class.builtin',
@@ -1270,17 +1403,17 @@ export const tokenRules = [
     'keyword.other.type.php',
     'storage.type.sql',
   ]),
-  rule('Built-in constants', p.orange, 'italic', ['support.constant']),
+  rule('Built-in constants', p.number, 'italic', ['support.constant']),
   rule('Built-in variables and objects', p.fg, 'italic', [
     'support.variable',
     'support.class.console',
     'support.constant.math',
     'support.constant.json',
   ]),
-  rule('Built-in properties', p.mint, 'italic', ['support.variable.property', 'support.constant.property.math']),
+  rule('Built-in properties', p.property, 'italic', ['support.variable.property', 'support.constant.property.math']),
 
   // --- Decorators ---------------------------------------------------------
-  rule('Decorators and annotations', p.amber, 'italic', [
+  rule('Decorators and annotations', p.type, 'italic', [
     'entity.name.function.decorator',
     'punctuation.decorator',
     'punctuation.definition.decorator',
@@ -1293,31 +1426,31 @@ export const tokenRules = [
     'meta.attribute.php',
     'support.attribute',
   ]),
-  rule('Lifetimes and labels', p.violet, 'italic', [
+  rule('Lifetimes and labels', p.keyword, 'italic', [
     'entity.name.lifetime',
     'punctuation.definition.lifetime',
     'storage.modifier.lifetime',
   ]),
 
   // --- Markup: HTML, XML, JSX --------------------------------------------
-  rule('Tags', p.coral, '', ['entity.name.tag']),
-  rule('JSX/TSX components', p.amber, '', ['support.class.component', 'entity.name.tag support.class.component']),
-  rule('Attributes', p.amber, 'italic', ['entity.other.attribute-name']),
+  rule('Tags', p.tag, '', ['entity.name.tag']),
+  rule('JSX/TSX components', p.type, '', ['support.class.component', 'entity.name.tag support.class.component']),
+  rule('Attributes', p.type, 'italic', ['entity.other.attribute-name']),
 
   // --- CSS ----------------------------------------------------------------
-  rule('CSS class selectors', p.amber, '', ['entity.other.attribute-name.class']),
-  rule('CSS id selectors', p.cyan, '', ['entity.other.attribute-name.id']),
-  rule('CSS pseudo selectors', p.violet, '', [
+  rule('CSS class selectors', p.type, '', ['entity.other.attribute-name.class']),
+  rule('CSS id selectors', p.func, '', ['entity.other.attribute-name.id']),
+  rule('CSS pseudo selectors', p.keyword, '', [
     'entity.other.attribute-name.pseudo-class',
     'entity.other.attribute-name.pseudo-element',
     'entity.other.attribute-name.parent-selector',
   ]),
-  rule('CSS property names', p.mint, '', [
+  rule('CSS property names', p.property, '', [
     'support.type.property-name',
     'support.type.vendored.property-name',
     'meta.property-name',
   ]),
-  rule('CSS values and units', p.orange, '', [
+  rule('CSS values and units', p.number, '', [
     'support.constant.property-value',
     'support.constant.color',
     'support.constant.font-name',
@@ -1326,7 +1459,7 @@ export const tokenRules = [
   ]),
 
   // --- Data: JSON, YAML, TOML --------------------------------------------
-  rule('JSON, YAML and TOML keys', p.mint, '', [
+  rule('JSON, YAML and TOML keys', p.property, '', [
     'support.type.property-name.json',
     'punctuation.support.type.property-name',
     'entity.name.tag.yaml',
@@ -1350,14 +1483,14 @@ export const tokenRules = [
     'string.other.link',
     'constant.other.reference.link',
   ]),
-  rule('Markdown inline code and code blocks', p.amber, '', [
+  rule('Markdown inline code and code blocks', p.string, '', [
     'markup.inline.raw',
     'markup.fenced_code.block',
     'markup.raw',
     'punctuation.definition.raw',
   ]),
   rule('Markdown quotes', p.dim, 'italic', ['markup.quote', 'punctuation.definition.quote.begin']),
-  rule('Markdown list markers', p.violet, '', [
+  rule('Markdown list markers', p.keyword, '', [
     'punctuation.definition.list.begin',
     'markup.list punctuation.definition.list',
   ]),
@@ -1384,50 +1517,52 @@ export const tokenRules = [
 // ---------------------------------------------------------------------------
 
 export const semanticTokenColors = {
-  class: p.amber,
-  interface: p.amber,
-  enum: p.amber,
-  type: p.amber,
-  typeParameter: p.amber,
-  struct: p.amber,
-  typeAlias: p.amber,
-  trait: p.amber,
-  union: p.amber,
-  record: p.amber,
-  builtinType: { foreground: p.amber, italic: true },
-  function: p.cyan,
-  method: p.cyan,
-  magicFunction: { foreground: p.cyan, italic: true },
-  property: p.mint,
-  event: p.mint,
+  class: p.type,
+  interface: p.type,
+  enum: p.type,
+  type: p.type,
+  typeParameter: p.type,
+  struct: p.type,
+  typeAlias: p.type,
+  trait: p.type,
+  union: p.type,
+  record: p.type,
+  builtinType: { foreground: p.type, italic: true },
+  function: p.func,
+  method: p.func,
+  magicFunction: { foreground: p.func, italic: true },
+  property: p.property,
+  event: p.property,
   variable: p.fg,
   parameter: { foreground: p.hi, italic: true },
-  selfParameter: { foreground: p.violet, italic: true },
-  clsParameter: { foreground: p.violet, italic: true },
-  selfKeyword: { foreground: p.violet, italic: true },
-  lifetime: { foreground: p.violet, italic: true },
-  namespace: p.teal,
-  keyword: p.violet,
-  modifier: p.violet,
-  decorator: { foreground: p.amber, italic: true },
-  annotation: { foreground: p.amber, italic: true },
-  attribute: { foreground: p.amber, italic: true },
+  selfParameter: { foreground: p.keyword, italic: true },
+  clsParameter: { foreground: p.keyword, italic: true },
+  selfKeyword: { foreground: p.keyword, italic: true },
+  lifetime: { foreground: p.keyword, italic: true },
+  namespace: p.module,
+  keyword: p.keyword,
+  modifier: p.keyword,
+  decorator: { foreground: p.type, italic: true },
+  annotation: { foreground: p.type, italic: true },
+  attribute: { foreground: p.type, italic: true },
   operator: p.operator,
-  macro: { foreground: p.cyan, bold: true },
-  enumMember: p.orange,
-  number: p.orange,
-  boolean: p.orange,
-  constParameter: p.orange,
-  string: p.accent,
-  regexp: p.teal,
-  escapeSequence: p.teal,
-  formatSpecifier: p.teal,
+  macro: { foreground: p.func, bold: true },
+  enumMember: p.number,
+  number: p.number,
+  boolean: p.number,
+  constParameter: p.number,
+  string: p.string,
+  regexp: p.module,
+  escapeSequence: p.module,
+  formatSpecifier: p.module,
   comment: { foreground: p.dim, italic: true },
 
   // Modifiers. `*.declaration` is deliberately left without a rule: a
   // declaration keeps the colour and style of its token type.
-  'variable.readonly': p.orange,
-  'property.readonly': p.mint,
+  // Local `const` variables read as plain text; colouring them like numbers
+  // floods TypeScript files with warm colour.
+  'variable.readonly': p.fg,
+  'property.readonly': p.property,
   '*.static': { bold: true },
   '*.async': { italic: true },
   '*.deprecated': { strikethrough: true },
@@ -1449,31 +1584,6 @@ export function buildTheme() {
       }
       colors[id] = value;
     }
-  }
-  if (VARIANT === 'void') {
-    for (const id of [
-      'sideBar.background', 'sideBarTitle.background', 'sideBarSectionHeader.background', 'sideBarStickyScroll.background',
-      'panel.background', 'panelSectionHeader.background', 'panelStickyScroll.background',
-      'outputView.background', 'outputViewStickyScroll.background',
-      'terminal.background', 'terminalCursor.background', 'terminalStickyScroll.background',
-      // workbench chrome that used `bar`
-      'activityBar.background', 'activityBarTop.background',
-      'titleBar.activeBackground', 'titleBar.inactiveBackground',
-      'statusBar.background', 'statusBar.noFolderBackground',
-      'editorGroupHeader.tabsBackground', 'editorGroupHeader.noTabsBackground',
-      'tab.inactiveBackground', 'tab.unfocusedInactiveBackground',
-    ]) colors[id] = p.bg;
-  }
-  if (VARIANT === 'float') {
-    for (const id of [
-      'editor.background', 'editorGutter.background', 'editorCursor.background', 'breadcrumb.background',
-      'tab.activeBackground', 'tab.activeBorder', 'tab.unfocusedActiveBackground', 'tab.unfocusedActiveBorder',
-      'tab.selectedBackground', 'editorGroup.emptyBackground', 'editorPane.background', 'minimap.background',
-      'editorStickyScroll.background', 'editorStickyScrollGutter.background', 'multiDiffEditor.background',
-      'notebook.editorBackground', 'notebook.outputContainerBackgroundColor', 'welcomePage.background',
-    ]) colors[id] = p.surface;
-    colors['editor.lineHighlightBackground'] = p.hover;
-    colors['editor.inactiveLineHighlightBackground'] = t(p.hover, 0.6);
   }
   return {
     $schema: 'vscode://schemas/color-theme',

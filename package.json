@@ -1,8 +1,8 @@
 {
   "name": "nubibuilds-dark",
-  "displayName": "NubiBuilds Dark",
-  "description": "A green-phosphor terminal dark theme: one green accent and four supporting colours, each with a fixed job. Includes three background variants — Dark, Dark Void and Dark Float — with WCAG-checked contrast and full semantic highlighting.",
-  "version": "0.1.2",
+  "displayName": "NubiShell",
+  "description": "Three green hacker-terminal dark themes: Root (modern terminal), Phosphor (classic green CRT) and Moss (soft, for long sessions). WCAG-checked contrast, softened to be easy on the eyes, with full semantic highlighting. Formerly NubiBuilds Dark.",
+  "version": "0.2.0",
   "publisher": "danaharliansyah",
   "author": {
     "name": "Dana Harliansyah"
@@ -26,6 +26,8 @@
     "dark",
     "green",
     "terminal",
+    "hacker",
+    "crt",
     "phosphor",
     "minimal",
     "retro",
@@ -34,19 +36,19 @@
   "contributes": {
     "themes": [
       {
-        "label": "NubiBuilds Dark",
+        "label": "NubiShell Root",
         "uiTheme": "vs-dark",
-        "path": "./themes/nubibuilds-dark-color-theme.json"
+        "path": "./themes/nubishell-root-color-theme.json"
       },
       {
-        "label": "NubiBuilds Dark Void",
+        "label": "NubiShell Phosphor",
         "uiTheme": "vs-dark",
-        "path": "./themes/nubibuilds-dark-void-color-theme.json"
+        "path": "./themes/nubishell-phosphor-color-theme.json"
       },
       {
-        "label": "NubiBuilds Dark Float",
+        "label": "NubiShell Moss",
         "uiTheme": "vs-dark",
-        "path": "./themes/nubibuilds-dark-float-color-theme.json"
+        "path": "./themes/nubishell-moss-color-theme.json"
       }
     ]
   },

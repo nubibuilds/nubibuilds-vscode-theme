@@ -1,60 +1,56 @@
-# Checklist NubiBuilds Dark
+# Checklist NubiShell
 
-Status per 26 November 2026, versi 0.1.2.
+Status per 28 Desember 2026, versi 0.2.0 (belum dirilis).
 
-**Tanda:** `[x]` diimplementasikan, lulus pemeriksaan otomatis, dan (untuk hal yang hanya bisa dinilai dengan mata) lulus uji manual · `[~]` hanya didukung sebagian, atau masih ada keputusan terbuka · `[ ]` belum.
+**Tanda:** `[x]` diimplementasikan dan lulus pemeriksaan otomatis · `[~]` hanya didukung sebagian, atau masih ada keputusan terbuka · `[ ]` belum.
 
-**Dua sumber `[x]`.** Pemeriksaan otomatis (`npm run check`) membuktikan empat hal: Color ID-nya ada di tema dan terdaftar di referensi resmi; warna dan gaya huruf tiap kategori syntax serta semantic sama dengan tabel spesifikasi; pasangan warna yang terdaftar memenuhi rasio kontras; dan semua nilai berasal dari palet. Hal yang hanya bisa dinilai dengan mata ditandai `[x]` berdasarkan **uji manual pemilik proyek pada 14 November 2026**: semua langkah T0–T14 di `TESTING.md` dijalankan di Extension Development Host untuk ketiga tema, dan dilaporkan tanpa temuan. Uji manual itu tidak dilakukan oleh Claude; yang dicatat di sini adalah laporan hasilnya.
+**Uji manual harus diulang.** Item yang merujuk langkah `→ T…` ditandai `[x]` berdasarkan uji manual pemilik proyek pada 14 November 2026, dengan palet lama (NubiBuilds Dark 0.1.x). Desain ulang 0.2.0 mengubah semua warna, jadi hasil itu belum berlaku untuk NubiShell. Jalankan lagi `TESTING.md` untuk ketiga tema sebelum rilis. Yang sudah dibuktikan untuk 0.2.0 hanya hasil `npm run check`: Color ID terdaftar resmi, warna dan gaya tiap kategori sesuai tabel, rasio kontras terpenuhi, dan semua nilai berasal dari palet.
 
-**Yang masih terbuka:** screenshot dokumentasi di luar sampul (T15); 64 Color ID milik UI baru yang dibiarkan default; `main` belum didorong ke GitHub; extension belum diterbitkan ke Marketplace (ID publisher: `danaharliansyah`). Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
+**Yang masih terbuka:** uji manual 0.2.0; tangkapan layar asli dari VS Code (T15); 64 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
 
-## Tiga tema
+## Keputusan desain ulang 0.2.0
 
-Spesifikasi awal meminta satu varian. Atas keputusan pemilik proyek, extension sekarang berisi tiga tema gelap dari palet yang sama. Checklist di bawah ditulis untuk **NubiBuilds Dark**; dua tema lain memakai Color ID, aturan token dan warna teks yang sama, dan hanya berbeda pada hal berikut.
+Pemilik proyek meminta semua tema dan namanya dirancang ulang dengan nuansa hijau terminal hacker, setelah kontras tema lama dinilai terlalu tinggi untuk sesi panjang. Dari prototype dipilih nama **NubiShell** dengan tiga tema:
 
-| Tema | Bedanya dari NubiBuilds Dark |
-| --- | --- |
-| **NubiBuilds Dark** | Persis spesifikasi: editor `bg`; sidebar, panel, terminal `surface`; activity bar, title bar, status bar, deretan tab `bar`. File temanya identik dengan tag Git `baseline-spec` |
-| **NubiBuilds Dark Void** | Sidebar, panel, terminal, activity bar, title bar, status bar, deretan tab dan tab tidak aktif semuanya `bg`. Widget melayang tetap `surface`. Tab aktif dan tidak aktif berlatar sama; pembedanya garis atas `accent` dan teks yang lebih terang |
-| **NubiBuilds Dark Float** | Editor, gutter, breadcrumb, tab aktif dan minimap memakai `surface`; baris aktif naik ke `hover`. Semua sorotan dilemahkan (tabel di bawah) |
-
-Alpha sorotan di Float, diturunkan supaya komentar di atas sorotan pada baris aktif tetap ≥ 4,5:1:
-
-| Sorotan | Dark dan Void | Float |
+| Tema | Karakter | Teks utama di editor |
 | --- | --- | --- |
-| Seleksi editor dan terminal | 15% | 11,5% |
-| Sorotan kata | 12% | 11% |
-| Match pencarian aktif / lainnya | 17% / 10% | 13% / 8% |
-| Bracket matching | 14% | 11% |
-| Linked editing | 16% | 14% |
-| Snippet tabstop | 14% | 12% |
-| Baris diff + kata | 9% + 6% | 7% + 5% |
-| Baris eksekusi debug | 16% | 13% |
-| Stack frame terfokus, konflik merge | 12% | 11% |
-| Merge editor: perubahan + kata | 10% + 8% | 8% + 6% |
-| Merge editor: perubahan base + kata | 10% + 8% | 9% + 7% |
-| Merge editor: input 1 / input 2 | 14% / 14% | 11% / 12% |
-| Rentang komentar aktif | 14% | 11% |
+| **NubiShell Root** | Terminal modern; `keyword` hijau, `string` warna pasir | 10,1:1 |
+| **NubiShell Phosphor** | CRT klasik; hampir semuanya hijau, warna hangat hanya untuk angka, konstanta, peringatan dan error | 9,9:1 |
+| **NubiShell Moss** | Hijau lumut di latar yang lebih terang; paling lembut | 9,5:1 |
 
-Seleksi direncanakan 12%, tetapi setelah dibulatkan ke byte hex hasilnya 4,49:1, jadi dipakai 11,5%.
+- ID extension tetap `nubibuilds-dark` supaya pengguna lama menerima pembaruan; hanya `displayName` yang berubah.
+- Ketiga tema memakai aturan yang sama dan hanya berbeda palet serta kekuatan sorotan. Editor memakai `bg` (area paling terang), sidebar, panel dan terminal `surface`, bar `bar`. Baris aktif memakai `hover`.
+- Peran syntax (`keyword`, `string`, `func`, `type`, `number`, `property`, `module`, `operator`, `tag`) dipisah dari warna sinyal UI. Dulu keduanya memakai nama yang sama, mis. `amber` untuk tipe sekaligus peringatan.
+- `variable.readonly` menjadi teks biasa. Dulu `const` lokal berwarna sama dengan angka, sehingga file TypeScript penuh warna oranye.
+- `dim`, `operator`, dan beberapa warna Phosphor serta Moss sedikit lebih terang daripada di prototype supaya komentar tetap ≥ 4,5:1 di atas seleksi.
 
-`npm run check` menjalankan kedua pemeriksaan untuk ketiga tema dan gagal kalau salah satunya gagal. Hasil saat ini: ketiganya lulus, 0 kegagalan. Pasangan teks terendah di Float: `dim` di atas sorotan simbol pada baris aktif, 4,51:1.
+Kekuatan sorotan, disetel supaya semua warna syntax tetap ≥ 4,5:1 di atasnya, termasuk pada baris aktif:
 
-Ketiga tema sudah diuji manual dengan seluruh langkah `TESTING.md` (T0–T14) dan dilaporkan tanpa temuan.
+| Sorotan | Root | Phosphor | Moss |
+| --- | --- | --- | --- |
+| Seleksi editor dan terminal | 11,5% | 10% | 12,5% |
+| Sorotan kata, bracket matching | 11% | 10% | 12% |
+| Match pencarian aktif | 12% | 11% | 13% |
+| Match pencarian lainnya | 8% | 7,5% | 9% |
+| Linked editing | 12% | 11,5% | 12,5% |
+| Snippet tabstop | 11,5% | 10% | 13% |
+| Baris diff + kata | 7,5% + 4% | 6,5% + 3,5% | 8% + 4,5% |
+| Baris eksekusi debug | 12% | 11% | 13% |
+| Stack frame terfokus, konflik merge | 11% | 10% | 12% |
+| Merge editor: perubahan + kata | 8% + 4% | 7% + 3,5% | 8% + 4,5% |
+| Merge editor: perubahan base + kata | 9% + 6% | 8% + 5% | 9% + 5% |
 
-## Ringkasan pemeriksaan otomatis (NubiBuilds Dark)
+## Ringkasan pemeriksaan otomatis
 
-| Ukuran | Hasil |
-| --- | --- |
-| `npm run check` | lulus, 0 kegagalan |
-| Color ID ditetapkan | 837 |
-| Aturan token TextMate | 54 aturan, 239 selector scope |
-| Aturan semantic token | 46 |
-| Pemeriksaan kontras | 1.277 pasangan |
-| Pasangan teks terendah (kelas 4,5:1) | ANSI bright black (`muted`) di atas `selectionListInactive`: 4,54:1 |
-| Syntax terendah di atas lapisan transparan | `dim` di atas seleksi pada baris aktif: 4,56:1 |
-| Komponen non-teks terendah (kelas 3:1) | border tombol sekunder terhadap latarnya: 3,16:1 |
-| Jarak kategori syntax terendah | tipe (`amber`) vs angka (`orange`): ΔE 21,2 (minimum 12) |
+| Ukuran | Root | Phosphor | Moss |
+| --- | --- | --- | --- |
+| Kegagalan `npm run check` | 0 | 0 | 0 |
+| Pasangan kontras diperiksa | 1.581 | 1.581 | 1.581 |
+| Pasangan teks terendah (minimum 4,5:1) | 4,58 | 4,56 | 4,54 |
+| Komponen non-teks terendah (minimum 3:1) | 3,10 | 3,09 | 3,10 |
+| Jarak kategori syntax terendah (ΔE minimum 12) | 15,71 | 12,23 | 12,30 |
+
+Tiap tema menetapkan 837 Color ID, 54 aturan token TextMate (240 selector scope), dan 46 aturan semantic token.
 
 ### Verifikasi Color ID
 
@@ -62,24 +58,9 @@ Halaman Theme Color Reference berhasil dibuka pada 14 November 2026. 971 ID disa
 
 Yang tidak diverifikasi adalah perilaku tiap ID di VS Code yang terpasang (1.146.0). Beberapa ID di halaman itu mungkin lebih baru daripada versi tersebut; VS Code mengabaikan ID yang tidak dikenalnya.
 
-### Perubahan dari palet bagian 3
-
-| Yang diubah | Dari | Menjadi | Alasan |
-| --- | --- | --- | --- |
-| `muted` | `#6f8375` | `#768b7c` | Di atas `hover` (inlay hints, nilai inline) hanya 4,25:1. Sekarang 4,73:1 di `hover` dan 4,54:1 di `selectionListInactive`. ANSI bright black ikut berubah karena memakai warna yang sama |
-| `borderStrong` | `#4a6a56` | `#4f715c` | Border tombol sekunder di atas latar `hover` hanya 2,86:1. Sekarang 3,16:1 |
-| Seleksi editor | ~18% | 15% | Pada 18%, komentar di atas seleksi pada baris aktif (`surface`) turun di bawah 4,5:1 |
-| Match pencarian (lainnya) | ~20% | 10% | Diturunkan supaya tetap berjarak dari match aktif, yang harus turun (baris berikut) |
-| Match pencarian (aktif) | ~32% | 17% + border `amber` penuh | Pada 32%, `dim` hanya sekitar 3,3:1. Pembeda dari match lain sekarang terutama border penuh, bukan alpha. Ini penyimpangan terbesar dari nilai awal; diterima pada uji manual (T8) |
-| Baris diff ditambah / dihapus | ~14% | 9% baris + 6% kata | Sorotan kata menumpuk di atas sorotan baris. Gabungan keduanya yang harus lolos 4,5:1 |
-| Baris eksekusi debug | ~18% | 16% | 18% memberi 4,44:1 untuk `dim` pada baris aktif |
-| Seleksi tidak aktif, sorotan kata | 10%, 12% | tidak berubah | – |
-
-Warna dasar tidak diubah.
-
 ### Warna baru di luar palet
 
-- `shadow` `#000000`, selalu dengan alpha (40% atau 50%). Bayangan widget harus lebih gelap dari `bg`, dan `bg` adalah warna tergelap di palet, jadi tidak ada warna palet yang bisa dipakai.
+- `shadow` `#000000`, selalu dengan alpha (40% atau 50%). Bayangan widget harus lebih gelap dari `bar`, warna tergelap di palet, jadi tidak ada warna palet yang bisa dipakai.
 
 ### Color ID yang sengaja dibiarkan default (134)
 
@@ -120,10 +101,10 @@ Kriteria:
 
 - [x] Kontras latar dan teks memadai (semua pasangan teks workbench ≥ 4,5:1)
 - [x] Indikator aktif jelas → T1 (kontras garis indikator ≥ 3:1 sudah lulus)
-- [x] Ikon dan badge terbaca → T1 (teks badge 13,3:1 sudah lulus)
+- [x] Ikon dan badge terbaca → T1 (kontras teks badge sudah lulus)
 - [x] Hover, focus dan active bisa dibedakan → T1
 - [x] Header dan border konsisten → T1
-- [x] Pemisahan sidebar dari editor jelas → T1. Catatan: `line` terhadap `bg` hanya 1,4:1 dan `surface` terhadap `bg` hampir sama; ini sesuai spesifikasi ("pemisah dekoratif"), dan diterima pada uji manual
+- [x] Pemisahan sidebar dari editor jelas → T1. Catatan: `line` hanya pemisah dekoratif dan `surface` hampir sama dengan `bg`
 - [x] Tab aktif berbeda jelas dari yang tidak aktif → T1
 - [x] Status debugging berbeda dari normal → T10 (latar `amber`, sudah lulus kontras)
 - [x] Error, warning dan informasi tidak hanya dibedakan lewat warna → T7, T14 (ikon dan squiggle milik VS Code; tema tidak bisa menjaminnya)
@@ -158,7 +139,7 @@ Kriteria:
 ## 3. Editor
 
 - [x] Latar dan teks: `editor.background`, `editor.foreground`
-- [x] Nomor baris: `editorLineNumber.foreground` (`faint`, 3,62:1, pengecualian), `.activeForeground` (`fg`)
+- [x] Nomor baris: `editorLineNumber.foreground` (`faint`, ≥ 3:1, pengecualian), `.activeForeground` (`fg`)
 - [x] Baris aktif: `editor.lineHighlightBackground`; `editor.lineHighlightBorder` dibuat transparan
 - [x] Kursor: `editorCursor.foreground`, `editorMultiCursor.*`
 - [x] Seleksi teks: `editor.selectionBackground`, `.inactiveSelectionBackground`, `.selectionHighlightBackground`
@@ -181,16 +162,16 @@ Kriteria:
 - [x] **(tambahan)** Find widget, peek view, tautan: `editorWidget.*`, `peekView*`, `editorLink.activeForeground`
 - [x] **(tambahan)** Linked editing, snippet tabstop, kode terlipat: `editor.linkedEditingBackground`, `editor.snippet*`, `editor.foldBackground`
 
-Catatan: `editor.foldBackground` tidak boleh buram, jadi dipakai `line` 42%, yang di atas `bg` menghasilkan warna yang hampir sama dengan `hover`.
+Catatan: `editor.foldBackground` tidak boleh buram, jadi dipakai `line` 36%, yang di atas `bg` menghasilkan warna yang hampir sama dengan `hover`.
 
 Kriteria:
 
 - [x] Teks, baris aktif, nomor baris dan kursor jelas → T3
-- [x] Seleksi tidak menghilangkan keterbacaan syntax → T3 (angka: semua warna syntax ≥ 4,5:1 di atas seleksi, termasuk pada baris aktif). Satu kasus tidak dipaksakan: sorotan kata **ditumpuk** dengan seleksi pada baris aktif memberi `dim` 3,39:1; ini hanya mengenai komentar yang sekaligus tersorot dan terseleksi
+- [x] Seleksi tidak menghilangkan keterbacaan syntax → T3 (angka: semua warna syntax ≥ 4,5:1 di atas seleksi, termasuk pada baris aktif). Satu kasus tidak dipaksakan: sorotan kata **ditumpuk** dengan seleksi pada baris aktif memberi `dim` sekitar 3,6–3,7:1; ini hanya mengenai komentar yang sekaligus tersorot dan terseleksi
 - [x] Bracket pasangan mudah ditemukan → T3
 - [x] Error, warning, breakpoint dan perubahan Git bisa dibedakan → T3, T9, T10
 - [x] Minimap, scrollbar dan overview ruler tidak mendominasi → T3
-- [x] Diff dan merge membedakan perubahan dengan jelas → T9. Alpha diff diturunkan ke 9% + 6% demi kontras (7% + 5% di Float); diterima pada uji manual
+- [x] Diff dan merge membedakan perubahan dengan jelas → T9
 
 ## 4. Syntax highlighting
 
@@ -214,7 +195,7 @@ Semua item di bawah diverifikasi otomatis terhadap tabel bagian 4 spesifikasi (7
 
 Keputusan yang perlu diketahui:
 
-- Bracket pair colorization (menyala secara bawaan) menimpa warna `dim` untuk kurung.
+- Bracket pair colorization (menyala secara bawaan) menimpa warna `operator` untuk kurung.
 - `invalid.deprecated` hanya diberi coretan; warnanya tetap warna asal.
 - Tanda `$` pada variabel PHP dan shell diberi warna variabel, bukan warna tanda baca.
 
@@ -239,7 +220,7 @@ Tiap token di bawah punya aturan di `semanticTokenColors`, dan warna serta gayan
 - [x] class · [x] interface · [x] enum · [x] function · [x] method · [x] property · [x] variable · [x] parameter
 - [x] type · [x] namespace · [x] keyword · [x] decorator · [x] operator · [x] macro · [x] enumMember
 - [x] Modifier declaration: sengaja tanpa aturan (warna dan gaya asal); pemeriksaan memastikan aturan itu memang tidak ada
-- [x] readonly (`variable.readonly` → `orange`; `property.readonly` tetap `mint`) · [x] static (tebal) · [x] async (italic) · [x] deprecated (coret) · [x] defaultLibrary (italic) · [x] modification (garis bawah)
+- [x] readonly (`variable.readonly` → teks biasa; `property.readonly` tetap `property`) · [x] static (tebal) · [x] async (italic) · [x] deprecated (coret) · [x] defaultLibrary (italic) · [x] modification (garis bawah)
 
 Tambahan untuk language server tertentu: `typeParameter`, `struct`, `typeAlias`, `trait`, `union`, `record`, `builtinType`, `selfParameter`, `clsParameter`, `selfKeyword`, `lifetime`, `annotation`, `attribute`, `magicFunction`, `number`, `boolean`, `string`, `regexp`, `escapeSequence`, `formatSpecifier`, `comment`, `event`, `modifier`, `constParameter`.
 
@@ -250,7 +231,7 @@ Kriteria:
 - [x] Modifier diperlakukan konsisten → T5
 - [x] Fallback layak saat semantic highlighting tidak tersedia → T4, T5
 
-Perbedaan yang disengaja: variabel `const` lokal di TypeScript berwarna teks biasa menurut TextMate (kecuali di deklarasinya) dan `orange` menurut semantic (`variable.readonly`). Itu mengikuti spesifikasi, tetapi membuat kode TypeScript jauh lebih banyak berwarna `orange` saat semantic menyala. Diterima pada uji manual (T5).
+Perbedaan yang disengaja: nama `const` di deklarasinya berwarna `number` menurut TextMate dan teks biasa menurut semantic (`variable.readonly`). Akibatnya konstanta seperti `MAX_ITEMS` di TypeScript tidak menonjol saat semantic menyala.
 
 ## 6. Terminal
 
@@ -258,7 +239,7 @@ Perbedaan yang disengaja: variabel `const` lokal di TypeScript berwarna teks bia
 - [x] ANSI Black · [x] Red · [x] Green · [x] Yellow · [x] Blue · [x] Magenta · [x] Cyan · [x] White: 16 ID `terminal.ansi*`, normal ≠ bright untuk tiap pasangan
 - [x] **(tambahan)** `terminalCommandDecoration.*`, `terminal.findMatch*`, `terminal.tab.activeBorder`, `terminal.border`, `terminalStickyScroll.*`, `terminalOverviewRuler.*`, `terminalSymbolIcon.*`
 
-Bright black sekarang `#768b7c` (lihat tabel perubahan). ANSI black `#223027` dikecualikan dari syarat kontras teks.
+Bright black memakai `muted`. ANSI black memakai `line` dan dikecualikan dari syarat kontras teks.
 
 Kriteria:
 
@@ -292,12 +273,12 @@ Kriteria:
 - [x] Kontrol replace: `button.*`, `toolbar.*`, `inputOption.*`
 - [x] Dekorasi pencarian di editor: `editor.findRangeHighlightBackground`, `editorOverviewRuler.findMatchForeground`, `minimap.findMatchHighlight`
 - [x] Riwayat pencarian: tidak punya Color ID sendiri; isinya tampil di input yang sama → T8
-- [x] **(tambahan)** `inputOption.activeBackground`, `.activeBorder`, `.activeForeground`, `.hoverBackground`; `inputValidation.{info,warning,error}{Background,Foreground,Border}`; placeholder `muted` (5,2:1 di atas latar input)
+- [x] **(tambahan)** `inputOption.activeBackground`, `.activeBorder`, `.activeForeground`, `.hoverBackground`; `inputValidation.{info,warning,error}{Background,Foreground,Border}`; placeholder `muted` (≥ 4,5:1 di atas latar input)
 
 Kriteria:
 
 - [x] Kontras input dan hasil memadai
-- [x] Match aktif berbeda dari lainnya → T8 (beda alpha kecil, 17% vs 10%; pembeda utamanya border penuh)
+- [x] Match aktif berbeda dari lainnya → T8 (beda alpha kecil; pembeda utamanya border penuh)
 - [x] Sorotan terbaca di atas syntax (semua warna syntax ≥ 4,5:1 di atas kedua jenis match)
 - [x] Fokus pada input dan kontrol jelas → T8
 
@@ -325,13 +306,13 @@ Kriteria:
 
 - [x] Breakpoint: `debugIcon.breakpointForeground` (`coral`)
 - [~] Conditional breakpoint: **didukung sebagian.** VS Code tidak punya Color ID terpisah; ia memakai `debugIcon.breakpointForeground` dengan bentuk ikon berbeda. Warna `amber` dari spesifikasi **tidak bisa diterapkan**
-- [x] Baris eksekusi: `editor.stackFrameHighlightBackground` (`amber` 16%), `debugIcon.breakpointCurrentStackframeForeground` (`amber`), `editor.focusedStackFrameHighlightBackground`
+- [x] Baris eksekusi: `editor.stackFrameHighlightBackground` (`amber`), `debugIcon.breakpointCurrentStackframeForeground` (`amber`), `editor.focusedStackFrameHighlightBackground`
 - [x] Debug toolbar: `debugToolBar.background`, `.border`, `debugIcon.{start,continue,pause,stop,restart,stepOver,stepInto,stepOut,stepBack,disconnect}Foreground`
 - [x] Debug Console: bagian 7
 - [x] Variables view · [x] Watch view: `debugTokenExpression.*`, `debugView.valueChangedHighlight`
 - [x] Call Stack: `debugView.stateLabel*`, `debugView.exceptionLabel*`, `list.*`
 - [x] Status bar debug: `statusBar.debuggingBackground`, `.debuggingForeground`, `.debuggingBorder`, `commandCenter.debuggingBackground`
-- [x] Nilai variabel inline: `editor.inlineValuesForeground` (`muted`), `.inlineValuesBackground` (`hover`), 4,73:1
+- [x] Nilai variabel inline: `editor.inlineValuesForeground` (`muted`), `.inlineValuesBackground` (`hover`), ≥ 4,5:1
 - [~] **(tambahan)** Warna token debug `[x]`, breakpoint nonaktif `[x]` (`debugIcon.breakpointDisabledForeground`), exception widget `[x]` (`debugExceptionWidget.*`); **logpoint didukung sebagian**: sama seperti conditional breakpoint, tidak ada Color ID, jadi `cyan` tidak bisa diterapkan
 
 Kriteria:
@@ -412,11 +393,11 @@ Kriteria:
 
 Pengecualian kontras yang berlaku (dicetak oleh `npm run check:contrast`):
 
-- `faint` (nomor baris, whitespace, file ignored): 3,22–3,62:1, di bawah 4,5:1 sesuai izin spesifikasi.
-- `muted` di atas baris list yang terpilih dan terfokus (`selectionList`): 3,80:1. Ini mengenai teks nonaktif atau teks yang sengaja diredupkan di baris terpilih.
-- ANSI bright black di atas seleksi terminal: 3,60:1.
-- `line` sebagai pemisah: 1,3–1,4:1, tanpa syarat.
-- Slider scrollbar saat diam: 1,24:1; saat hover 2,0:1. Spesifikasi meminta slider `line` transparan; ini di bawah 3:1 untuk komponen non-teks. Naikkan alpha di `scripts/build-theme.mjs` kalau terasa sulit ditemukan.
+- `faint` (nomor baris, whitespace, file ignored): 3,2–3,6:1, di bawah 4,5:1 sesuai izin spesifikasi.
+- `muted` di atas baris list yang terpilih dan terfokus (`selectionList`): 3,9:1. Ini mengenai teks nonaktif atau teks yang sengaja diredupkan di baris terpilih.
+- ANSI bright black di atas seleksi terminal: ≥ 3:1.
+- `line` sebagai pemisah: 1,4–1,5:1, tanpa syarat.
+- Slider scrollbar saat diam: 1,2–1,3:1; saat hover 2,0–2,1:1. Spesifikasi meminta slider `line` transparan; ini di bawah 3:1 untuk komponen non-teks. Naikkan alpha di `scripts/build-theme.mjs` kalau terasa sulit ditemukan.
 
 Kriteria:
 
@@ -438,9 +419,9 @@ Kriteria:
 - [x] Terminal diuji dengan 16 warna ANSI → T6
 - [x] Explorer, Source Control, Search, Debug dan Problems diuji → T2, T7, T8, T9, T10
 - [x] Popup, dialog, hover, selection dan focus diuji → T11, T12, T14
-- [~] Screenshot dokumentasi dibuat untuk area utama → T15. **Sebagian:** `images/NubiBuilds_Cover.png` (dibuat pemilik proyek) memuat tangkapan layar asli editor dan Explorer untuk ketiga tema, dan menjadi sampul `README.md`. Terminal, Source Control, debug, Command Palette dan diff belum punya tangkapan layar. Selain itu `images/` berisi 22 gambar pratinjau hasil render (20 bahasa di NubiBuilds Dark, ditambah TypeScript di Void dan Float), dibuat dari grammar TextMate bawaan VS Code dan warna tema. Itu bukan tangkapan layar jendela VS Code: tidak memuat semantic highlighting, warna pasangan kurung, maupun workbench (Explorer, terminal, debug, Command Palette, diff). MDX tidak dirender karena VS Code tidak punya grammar bawaannya. Gambar pratinjau itu ada di `images/README.md`, dan `README.md` menautkannya
+- [~] Screenshot dokumentasi dibuat untuk area utama → T15. **Belum ada tangkapan layar asli untuk 0.2.0.** `images/NubiShell_Cover.png` dan 22 gambar pratinjau (20 bahasa di Root, ditambah TypeScript di Phosphor dan Moss) adalah hasil render grammar TextMate dengan warna tema, tanpa semantic highlighting, warna pasangan kurung, maupun workbench yang sebenarnya. `images/NubiBuilds_Cover.png` tetap disimpan karena README versi 0.1.2 yang sudah terbit di Marketplace menautkannya
 - [x] README menjelaskan tema dan cara mengaktifkannya
-- [x] Pengemasan VSIX berhasil: `nubibuilds-dark-0.1.2.vsix` (45,8 KB, 10 file: tiga tema dan ikon `images/icon.png`), tanpa flag pengecualian. `package.json` punya `repository` (GitHub) dan lisensi MIT (`LICENSE`, field `license`)
+- [x] Pengemasan VSIX berhasil: `nubibuilds-dark-0.2.0.vsix` (tiga tema dan ikon `images/icon.png`), tanpa flag pengecualian. `package.json` punya `repository` (GitHub) dan lisensi MIT (`LICENSE`, field `license`)
 - [x] Extension diuji melalui Extension Development Host → T0
 - [x] Batasan UI extension/webview didokumentasikan
 

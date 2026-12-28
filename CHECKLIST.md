@@ -4,9 +4,9 @@ Status per 29 Desember 2026, versi 0.2.0 (disiapkan untuk rilis).
 
 **Tanda:** `[x]` diimplementasikan dan lulus pemeriksaan otomatis · `[~]` hanya didukung sebagian, atau masih ada keputusan terbuka · `[ ]` belum.
 
-**Uji manual harus diulang.** Item yang merujuk langkah `→ T…` ditandai `[x]` berdasarkan uji manual pemilik proyek pada 14 November 2026, dengan palet lama (NubiBuilds Dark 0.1.x). Desain ulang 0.2.0 mengubah semua warna, jadi hasil itu belum berlaku untuk NubiShell. Jalankan lagi `TESTING.md` untuk ketiga tema sebelum rilis. Yang sudah dibuktikan untuk 0.2.0 hanya hasil `npm run check`: Color ID terdaftar resmi, warna dan gaya tiap kategori sesuai tabel, rasio kontras terpenuhi, dan semua nilai berasal dari palet.
+**Uji manual 0.2.0 lolos.** Pemilik proyek melaporkan pada 29 Desember 2026 bahwa uji ketiga tema (Root, Phosphor, Moss) di VS Code lolos. Laporannya untuk uji secara keseluruhan; hasil per langkah tidak dicatat terpisah. Item yang merujuk langkah `→ T…` pertama kali ditandai `[x]` pada uji 14 November 2026 dengan palet lama (NubiBuilds Dark 0.1.x). Yang dibuktikan otomatis oleh `npm run check`: Color ID terdaftar resmi, warna dan gaya tiap kategori sesuai tabel, rasio kontras terpenuhi, dan semua nilai berasal dari palet.
 
-**Yang masih terbuka:** uji manual 0.2.0; tangkapan layar asli dari VS Code (T15); 64 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
+**Yang masih terbuka:** tangkapan layar asli dari VS Code (T15); 64 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
 
 ## Keputusan desain ulang 0.2.0
 

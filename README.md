@@ -25,9 +25,10 @@ Previews in 20 languages, plus Phosphor and Moss, are in
 
 | Role | Root | Phosphor | Moss | Used for |
 | --- | --- | --- | --- | --- |
-| Background | `#111916` | `#0c140e` | `#1b211a` | Editor |
-| Surface | `#0d1411` | `#0a110c` | `#171c16` | Side bar, panel, terminal, floating widgets |
-| Bar | `#0a100d` | `#080d09` | `#131812` | Activity bar, title bar, status bar, tab strip |
+| Background | `#111916` | `#0c140e` | `#1b211a` | The whole window: editor, tabs, side bar, panel, terminal, activity bar, status bar, title bar |
+| Surface | `#0d1411` | `#0a110c` | `#171c16` | Menus, suggestions, hovers and other pop-ups |
+| Bar | `#0a100d` | `#080d09` | `#131812` | Headers inside pop-ups and peek views |
+| Divider | `#1c2621` | `#16241a` | `#272e25` | Soft lines between the parts of the window |
 | Text | `#b9c6be` | `#98c8a1` | `#c1c7b6` | Default text and variables |
 | Bright text | `#d3ddd6` | `#b3dfba` | `#d3d8c8` | Parameters, active and selected UI text |
 | Dim | `#8aa092` | `#759f7f` | `#9da893` | Comments, secondary text |
@@ -128,7 +129,8 @@ folder, which has one realistic file per supported language.
 - `scripts/check-coverage.mjs` checks that every colour ID in the theme exists
   in the official Theme Color Reference (`scripts/official-color-ids.json` is a
   snapshot of that page), that the required IDs, token scopes and semantic
-  tokens are present, and that every colour value comes from the palette.
+  tokens are present, that the whole window shares one background, and that
+  every colour value comes from the palette.
 
 ## Known limitations
 

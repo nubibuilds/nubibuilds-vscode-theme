@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-29)
 
 The extension is now called **NubiShell**. The extension ID is unchanged
 (`danaharliansyah.nubibuilds-dark`), so existing installs update as usual.

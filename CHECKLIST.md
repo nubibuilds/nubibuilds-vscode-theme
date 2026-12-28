@@ -1,6 +1,6 @@
 # Checklist NubiShell
 
-Status per 28 Desember 2026, versi 0.2.0 (belum dirilis).
+Status per 29 Desember 2026, versi 0.2.0 (disiapkan untuk rilis).
 
 **Tanda:** `[x]` diimplementasikan dan lulus pemeriksaan otomatis · `[~]` hanya didukung sebagian, atau masih ada keputusan terbuka · `[ ]` belum.
 

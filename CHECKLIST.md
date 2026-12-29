@@ -4,15 +4,15 @@ Status per 29 Desember 2026, versi 0.4.0 (disiapkan untuk rilis).
 
 **Tanda:** `[x]` diimplementasikan dan lulus pemeriksaan otomatis · `[~]` hanya didukung sebagian, atau masih ada keputusan terbuka · `[ ]` belum.
 
-**Uji manual 0.4.0 belum dilakukan.** Versi ini menambah NubiShell Prism; Root, Phosphor dan Moss tidak berubah. Sebelum rilis, jalankan untuk Prism langkah T1, T3, T4, T5, T6, T8, T9 dan T16 di `TESTING.md`.
+**Uji manual 0.4.0 lolos.** Pemilik proyek melaporkan pada 29 Desember 2026 bahwa uji manual NubiShell Prism, yang mencakup extension (T16), selesai tanpa masalah. Laporannya untuk uji secara keseluruhan; hasil per langkah dan per extension tidak dicatat terpisah. Root, Phosphor dan Moss tidak berubah sejak 0.3.0.
 
 **Uji manual 0.2.0 lolos.** Pemilik proyek melaporkan pada 29 Desember 2026 bahwa uji ketiga tema (Root, Phosphor, Moss) di VS Code lolos. Laporannya untuk uji secara keseluruhan; hasil per langkah tidak dicatat terpisah. Item yang merujuk langkah `→ T…` pertama kali ditandai `[x]` pada uji 14 November 2026 dengan palet lama (NubiBuilds Dark 0.1.x). Yang dibuktikan otomatis oleh `npm run check`: Color ID terdaftar resmi, warna dan gaya tiap kategori sesuai tabel, rasio kontras terpenuhi, dan semua nilai berasal dari palet.
 
-**Yang masih terbuka:** tangkapan layar asli dari VS Code (T15); uji manual latar menyatu dari 0.3.0 (T1); uji manual Prism dan extension (T16); 59 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
+**Yang masih terbuka:** tangkapan layar asli dari VS Code (T15); uji manual latar menyatu dari 0.3.0 (T1); 59 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
 
 ## NubiShell Prism (baru di 0.4.0)
 
-Tema keempat, dipilih pemilik proyek dari tiga prototype (Prism, Aurora, Ember): penuh warna di atas latar Phosphor. Root, Phosphor dan Moss tidak berubah. **Rilis menunggu T16** (uji extension langsung) dan uji manual tema ini.
+Tema keempat, dipilih pemilik proyek dari tiga prototype (Prism, Aurora, Ember): penuh warna di atas latar Phosphor. Root, Phosphor dan Moss tidak berubah. Uji manual dan uji extension (T16) lolos menurut laporan pemilik proyek.
 
 Aturan khusus Prism ada di balik `isPrism` di `scripts/build-theme.mjs`: celah grammar beberapa bahasa, `const` tingkat file berwarna konstanta, dan warna untuk extension. Seleksi memakai biru tua (30,5%), bukan aksen.
 
@@ -29,10 +29,10 @@ Hasil audit terhadap dokumen kebutuhan, 29 Desember 2026. `[~]` berarti ada bagi
 | LNG-002 Framework | [~] | React, Vue, Svelte, Angular, Astro, Blade lewat grammar. EJS belum diuji; Next.js, Nuxt, Tailwind belum dibuka langsung |
 | LNG-003 Nested syntax | [x] | `check:languages` |
 | LNG-004 File konfigurasi | [x] | JSON, JSONC, YAML, TOML, INI, dotenv, Dockerfile |
-| EXT-001 Extension editor | [~] | 22 Color ID Error Lens ditetapkan dan lolos kontras; belum dijalankan → T16 |
-| EXT-002 Extension Git | [~] | 52 Color ID GitLens dan GitHub Pull Requests ditetapkan; belum dijalankan. Git Graph memakai warna sendiri, Git History belum diperiksa → T16 |
-| EXT-003 Alat pengembangan | [~] | Grammar Docker, Prisma, HTTP lolos; ESLint, Prettier, Tailwind belum dijalankan → T16 |
-| EXT-004 Extension UI | [~] | Belum diuji → T16 |
+| EXT-001 Extension editor | [x] | 22 Color ID Error Lens ditetapkan dan lolos kontras; uji manual lolos → T16 |
+| EXT-002 Extension Git | [~] | 52 Color ID GitLens dan GitHub Pull Requests ditetapkan; uji manual lolos → T16. Git Graph memakai warna sendiri, di luar kendali tema |
+| EXT-003 Alat pengembangan | [x] | Grammar Docker, Prisma, HTTP lolos; uji manual lolos → T16 |
+| EXT-004 Extension UI | [x] | Uji manual lolos → T16 |
 | ACC-001 Kontras | [x] | `check:contrast`: 2.625 pemeriksaan, terendah 4,53:1 |
 | ACC-002 Keterbacaan | [x] | Komentar 6,9:1, placeholder 5,1:1, nomor baris 3,5:1 |
 | ACC-003 Buta warna | [~] | `check:vision`: peran utama minimal ΔE 9,9. Beberapa pasangan lain tetap dekat, mis. komentar dan tag HTML |

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-29)
 
 - New theme: **NubiShell Prism**, full colour on Phosphor's background. Every
   syntax role has its own hue, including parameters, `this`/`self` and

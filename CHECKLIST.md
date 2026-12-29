@@ -1,16 +1,16 @@
 # Checklist NubiShell
 
-Status per 29 Desember 2026, versi 0.3.0 (disiapkan untuk rilis).
+Status per 29 Desember 2026, versi 0.4.0 (disiapkan untuk rilis).
 
 **Tanda:** `[x]` diimplementasikan dan lulus pemeriksaan otomatis · `[~]` hanya didukung sebagian, atau masih ada keputusan terbuka · `[ ]` belum.
 
-**Uji manual 0.3.0 belum dilakukan.** Versi ini mengubah latar dan garis pemisah jendela; warna syntax tidak berubah. Jalankan T1 di `TESTING.md` untuk ketiga tema sebelum rilis, dengan dan tanpa Modern UI.
+**Uji manual 0.4.0 belum dilakukan.** Versi ini menambah NubiShell Prism; Root, Phosphor dan Moss tidak berubah. Sebelum rilis, jalankan untuk Prism langkah T1, T3, T4, T5, T6, T8, T9 dan T16 di `TESTING.md`.
 
 **Uji manual 0.2.0 lolos.** Pemilik proyek melaporkan pada 29 Desember 2026 bahwa uji ketiga tema (Root, Phosphor, Moss) di VS Code lolos. Laporannya untuk uji secara keseluruhan; hasil per langkah tidak dicatat terpisah. Item yang merujuk langkah `→ T…` pertama kali ditandai `[x]` pada uji 14 November 2026 dengan palet lama (NubiBuilds Dark 0.1.x). Yang dibuktikan otomatis oleh `npm run check`: Color ID terdaftar resmi, warna dan gaya tiap kategori sesuai tabel, rasio kontras terpenuhi, dan semua nilai berasal dari palet.
 
-**Yang masih terbuka:** tangkapan layar asli dari VS Code (T15); uji manual latar menyatu 0.3.0 (T1); 59 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
+**Yang masih terbuka:** tangkapan layar asli dari VS Code (T15); uji manual latar menyatu dari 0.3.0 (T1); uji manual Prism dan extension (T16); 59 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
 
-## NubiShell Prism (belum dirilis)
+## NubiShell Prism (baru di 0.4.0)
 
 Tema keempat, dipilih pemilik proyek dari tiga prototype (Prism, Aurora, Ember): penuh warna di atas latar Phosphor. Root, Phosphor dan Moss tidak berubah. **Rilis menunggu T16** (uji extension langsung) dan uji manual tema ini.
 
@@ -450,9 +450,9 @@ Kriteria:
 - [x] Terminal diuji dengan 16 warna ANSI → T6
 - [x] Explorer, Source Control, Search, Debug dan Problems diuji → T2, T7, T8, T9, T10
 - [x] Popup, dialog, hover, selection dan focus diuji → T11, T12, T14
-- [~] Screenshot dokumentasi dibuat untuk area utama → T15. **Belum ada tangkapan layar asli untuk 0.3.0.** `images/NubiShell_Cover.png` dan 22 gambar pratinjau (20 bahasa di Root, ditambah TypeScript di Phosphor dan Moss) adalah hasil render grammar TextMate dengan warna tema, tanpa semantic highlighting, warna pasangan kurung, maupun workbench yang sebenarnya. `images/NubiBuilds_Cover.png` tetap disimpan karena README versi 0.1.2 yang sudah terbit di Marketplace menautkannya. `images/NubiShell_Cover.png` disimpan dengan alasan yang sama untuk versi 0.2.0 dan 0.3.0; README sekarang memakai `images/NubiShell_Cover_Four.png`
+- [~] Screenshot dokumentasi dibuat untuk area utama → T15. **Belum ada tangkapan layar asli untuk 0.4.0.** `images/NubiShell_Cover_Four.png` dan `images/prism-typescript.png` adalah render dengan semantic highlighting dan warna pasangan kurung. 22 gambar pratinjau lainnya (20 bahasa di Root, ditambah TypeScript di Phosphor dan Moss) adalah hasil render grammar TextMate dengan warna tema, tanpa semantic highlighting, warna pasangan kurung, maupun workbench yang sebenarnya. `images/NubiBuilds_Cover.png` tetap disimpan karena README versi 0.1.2 yang sudah terbit di Marketplace menautkannya. `images/NubiShell_Cover.png` disimpan dengan alasan yang sama untuk versi 0.2.0 dan 0.3.0; README sekarang memakai `images/NubiShell_Cover_Four.png`
 - [x] README menjelaskan tema dan cara mengaktifkannya
-- [x] Pengemasan VSIX berhasil: `nubibuilds-dark-0.3.0.vsix` (tiga tema dan ikon `images/icon.png`), tanpa flag pengecualian. `package.json` punya `repository` (GitHub) dan lisensi MIT (`LICENSE`, field `license`)
+- [x] Pengemasan VSIX berhasil: `nubibuilds-dark-0.4.0.vsix` (empat tema dan ikon `images/icon.png`), tanpa flag pengecualian. `package.json` punya `repository` (GitHub) dan lisensi MIT (`LICENSE`, field `license`)
 - [x] Extension diuji melalui Extension Development Host → T0
 - [x] Batasan UI extension/webview didokumentasikan
 

@@ -13,6 +13,7 @@
 - Prism sets the colours that Error Lens, GitLens and GitHub Pull Requests offer
   to themes.
 - Root, Phosphor and Moss are unchanged.
+- New cover that shows all four themes.
 
 ## 0.3.0 (2026-12-29)
 

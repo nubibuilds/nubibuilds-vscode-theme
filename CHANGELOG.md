@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- New theme: **NubiShell Prism**, full colour on Phosphor's background. Every
+  syntax role has its own hue, including parameters, `this`/`self` and
+  decorators, and the six bracket levels have separate colours.
+- Prism is checked for protanopia, deuteranopia and tritanopia, has a clearer
+  text selection, and colours file-level constants like numbers.
+- Prism colours more tokens correctly without a language server in C#, Swift,
+  Kotlin, Haskell, PowerShell, TOML, INI, dotenv, HTTP files and Angular
+  templates.
+- Prism sets the colours that Error Lens, GitLens and GitHub Pull Requests offer
+  to themes.
+- Root, Phosphor and Moss are unchanged.
+
 ## 0.3.0 (2026-12-29)
 
 - The whole window now shares one background. The activity bar, side bar, panel,

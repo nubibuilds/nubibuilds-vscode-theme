@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { palette as p, THEME_PATH, VARIANTS } from './build-theme.mjs';
+import { palette as p, EXTENSION_ID, THEME_PATH, VARIANTS } from './build-theme.mjs';
 
 // Without NUBI_VARIANT, run this check once per theme and fail if any fails.
 if (!process.env.NUBI_VARIANT) {
@@ -119,6 +119,7 @@ const nameOf = (hex) => Object.entries(p).find(([, v]) => v === hex)?.[0] ?? hex
 
 const syntaxColours = [
   'fg', 'hi', 'dim', 'keyword', 'string', 'func', 'type', 'number', 'property', 'module', 'operator', 'tag',
+  'param', 'self', 'decorator', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6',
   // interface signals that also appear in code (headings, links, diff and log lines)
   'accent', 'amber', 'cyan', 'coral',
 ];
@@ -539,6 +540,20 @@ for (let i = 0; i < catNames.length; i++) {
   for (let j = i + 1; j < catNames.length; j++) {
     const [a, b] = [catNames[i], catNames[j]];
     check('Syntax category distance (dE)', `${a} vs ${b}`, deltaE(categories[a], categories[b]), 12);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6. Colours for extensions (only themes that set them)
+// ---------------------------------------------------------------------------
+
+for (const [name, value] of Object.entries(C)) {
+  if (!EXTENSION_ID.test(name)) continue;
+  if (/^errorLens\..*Background$/.test(name)) {
+    const under = composite(id('editor.lineHighlightBackground'), value);
+    for (const c of syntaxColours) check('Syntax on Error Lens lines', `${c} on ${name}`, contrast(p[c], under), 4.5);
+  } else if (!/Background(Color)?$/.test(name)) {
+    check('Extension colours', `${name} on editor.background`, contrast(value, p.bg), 4.5);
   }
 }
 

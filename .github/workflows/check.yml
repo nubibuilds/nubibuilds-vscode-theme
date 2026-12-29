@@ -18,6 +18,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
+          cache: npm
+
+      # Shiki, for the grammars used by the language check.
+      - name: Install dev dependencies
+        run: npm ci
 
       # The files in themes/ are generated; they must match the build script.
       - name: Build themes
@@ -30,7 +35,7 @@ jobs:
             exit 1
           fi
 
-      - name: Contrast and coverage checks
+      - name: Contrast, coverage, vision and language checks
         run: npm run check
 
       - name: Package

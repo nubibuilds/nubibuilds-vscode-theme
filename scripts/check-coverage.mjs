@@ -7,7 +7,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { palette as p, THEME_PATH, VARIANTS, VARIANT } from './build-theme.mjs';
+import { palette as p, EXTENSION_ID, THEME_PATH, VARIANTS, VARIANT } from './build-theme.mjs';
 
 // Without NUBI_VARIANT, run this check once per theme and fail if any fails.
 if (!process.env.NUBI_VARIANT) {
@@ -84,6 +84,7 @@ for (const slot of ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan'
 const official = JSON.parse(readFileSync(resolve(HERE, 'official-color-ids.json'), 'utf8'));
 const officialSet = new Set(official.ids);
 for (const id of Object.keys(C)) {
+  if (EXTENSION_ID.test(id)) continue; // contributed by extensions, not by VS Code
   if (!officialSet.has(id)) fail('Official IDs', `"${id}" is not in the Theme Color Reference snapshot (${official.fetched})`);
 }
 
@@ -345,11 +346,11 @@ const scopeTable = [
   ['Import', 'keyword.control.import', 'keyword', ''],
   ['Export', 'keyword.control.export', 'keyword', ''],
   ['new / typeof', 'keyword.operator.new', 'keyword', ''],
-  ['this', 'variable.language.this', 'keyword', 'italic'],
-  ['super', 'variable.language.super', 'keyword', 'italic'],
-  ['self (Python)', 'variable.parameter.function.language.special.self.python', 'keyword', 'italic'],
+  ['this', 'variable.language.this', 'self', 'italic'],
+  ['super', 'variable.language.super', 'self', 'italic'],
+  ['self (Python)', 'variable.parameter.function.language.special.self.python', 'self', 'italic'],
   ['Variable', 'variable.other.readwrite', 'fg', ''],
-  ['Parameter', 'variable.parameter', 'hi', 'italic'],
+  ['Parameter', 'variable.parameter', 'param', 'italic'],
   ['Function declaration', 'meta.definition.function entity.name.function', 'func', ''],
   ['Function call', 'meta.function-call entity.name.function', 'func', ''],
   ['Method', 'meta.definition.method entity.name.function', 'func', ''],
@@ -375,10 +376,10 @@ const scopeTable = [
   ['Brace', 'meta.brace.round', 'operator', ''],
   ['Object property', 'variable.other.property', 'property', ''],
   ['Object literal key', 'meta.object-literal.key', 'property', ''],
-  ['Decorator', 'meta.decorator entity.name.function', 'type', 'italic'],
-  ['Decorator (identifier)', 'meta.decorator variable.other.readwrite', 'type', 'italic'],
-  ['Decorator (Python)', 'entity.name.function.decorator.python', 'type', 'italic'],
-  ['Annotation (Java)', 'storage.type.annotation.java', 'type', 'italic'],
+  ['Decorator', 'meta.decorator entity.name.function', 'decorator', 'italic'],
+  ['Decorator (identifier)', 'meta.decorator variable.other.readwrite', 'decorator', 'italic'],
+  ['Decorator (Python)', 'entity.name.function.decorator.python', 'decorator', 'italic'],
+  ['Annotation (Java)', 'storage.type.annotation.java', 'decorator', 'italic'],
   ['Support function', 'support.function', 'func', 'italic'],
   ['Support class', 'support.class', 'type', 'italic'],
   ['Support type', 'support.type.primitive', 'type', 'italic'],
@@ -442,10 +443,10 @@ const semanticTable = [
   ['class', 'type', []], ['interface', 'type', []], ['enum', 'type', []], ['type', 'type', []],
   ['typeParameter', 'type', []], ['struct', 'type', []],
   ['function', 'func', []], ['method', 'func', []],
-  ['property', 'property', []], ['variable', 'fg', []], ['parameter', 'hi', ['italic']],
-  ['namespace', 'module', []], ['keyword', 'keyword', []], ['decorator', 'type', ['italic']],
+  ['property', 'property', []], ['variable', 'fg', []], ['parameter', 'param', ['italic']],
+  ['namespace', 'module', []], ['keyword', 'keyword', []], ['decorator', 'decorator', ['italic']],
   ['operator', 'operator', []], ['macro', 'func', ['bold']], ['enumMember', 'number', []],
-  ['variable.readonly', 'fg', []], ['property.readonly', 'property', []],
+  ['variable.readonly', VARIANT === 'prism' ? 'number' : 'fg', []], ['property.readonly', 'property', []],
   ['*.static', null, ['bold']], ['*.async', null, ['italic']], ['*.deprecated', null, ['strikethrough']],
   ['*.defaultLibrary', null, ['italic']], ['*.modification', null, ['underline']],
 ];
@@ -567,7 +568,11 @@ for (const id of unset) {
 }
 
 console.log(`${theme.name}: coverage check\n`);
-console.log(`  colour IDs set:            ${Object.keys(C).length} (all checked against ${official.count} official IDs, snapshot ${official.fetched})`);
+const extensionIds = Object.keys(C).filter((id) => EXTENSION_ID.test(id)).length;
+console.log(
+  `  colour IDs set:            ${Object.keys(C).length - extensionIds} (all checked against ${official.count} official IDs, snapshot ${official.fetched})` +
+    (extensionIds ? ` and ${extensionIds} for extensions` : ''),
+);
 console.log(`  required IDs checked:      ${requiredCount} across ${Object.keys(required).length} checklist sections`);
 console.log(`  TextMate token rules:      ${rules.length} (${rules.reduce((n, r) => n + [].concat(r.scope).length, 0)} scope selectors)`);
 console.log(`  scope categories checked:  ${scopeTable.length}`);

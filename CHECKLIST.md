@@ -10,6 +10,35 @@ Status per 29 Desember 2026, versi 0.3.0 (disiapkan untuk rilis).
 
 **Yang masih terbuka:** tangkapan layar asli dari VS Code (T15); uji manual latar menyatu 0.3.0 (T1); 59 Color ID milik UI baru yang dibiarkan default. Lima item tetap `[~]` karena VS Code tidak menyediakan Color ID-nya atau memang tidak ada variannya: conditional breakpoint, logpoint, baris diff "diubah", date picker, dan High Contrast.
 
+## NubiShell Prism (belum dirilis)
+
+Tema keempat, dipilih pemilik proyek dari tiga prototype (Prism, Aurora, Ember): penuh warna di atas latar Phosphor. Root, Phosphor dan Moss tidak berubah. **Rilis menunggu T16** (uji extension langsung) dan uji manual tema ini.
+
+Aturan khusus Prism ada di balik `isPrism` di `scripts/build-theme.mjs`: celah grammar beberapa bahasa, `const` tingkat file berwarna konstanta, dan warna untuk extension. Seleksi memakai biru tua (30,5%), bukan aksen.
+
+Hasil audit terhadap dokumen kebutuhan, 29 Desember 2026. `[~]` berarti ada bagian yang belum teruji atau di luar kendali tema:
+
+| ID | Status | Bukti dan batasan |
+| --- | --- | --- |
+| SYN-001 TextMate scopes | [x] | `check:coverage` |
+| SYN-002 Semantic tokens | [x] | 16 jenis punya aturan. Diuji dengan language server hanya untuk TypeScript |
+| SYN-003 Token modifiers | [x] | `declaration`, `definition`, `abstract` dan `local` sengaja tanpa gaya sendiri |
+| SYN-004 Konsistensi antarbahasa | [x] | `check:languages`: 357 token di 46 grammar. Atribut C# memakai warna tipe karena grammar-nya tidak membedakan |
+| SYN-005 Fallback | [x] | VS Code 1.151 dengan semantic dimatikan: 92% karakter tetap sewarna |
+| LNG-001 Bahasa | [x] | 20 bahasa pemrograman lewat grammar; 9 di antaranya juga dibuka di VS Code 1.151 (code-server) |
+| LNG-002 Framework | [~] | React, Vue, Svelte, Angular, Astro, Blade lewat grammar. EJS belum diuji; Next.js, Nuxt, Tailwind belum dibuka langsung |
+| LNG-003 Nested syntax | [x] | `check:languages` |
+| LNG-004 File konfigurasi | [x] | JSON, JSONC, YAML, TOML, INI, dotenv, Dockerfile |
+| EXT-001 Extension editor | [~] | 22 Color ID Error Lens ditetapkan dan lolos kontras; belum dijalankan → T16 |
+| EXT-002 Extension Git | [~] | 52 Color ID GitLens dan GitHub Pull Requests ditetapkan; belum dijalankan. Git Graph memakai warna sendiri, Git History belum diperiksa → T16 |
+| EXT-003 Alat pengembangan | [~] | Grammar Docker, Prisma, HTTP lolos; ESLint, Prettier, Tailwind belum dijalankan → T16 |
+| EXT-004 Extension UI | [~] | Belum diuji → T16 |
+| ACC-001 Kontras | [x] | `check:contrast`: 2.625 pemeriksaan, terendah 4,53:1 |
+| ACC-002 Keterbacaan | [x] | Komentar 6,9:1, placeholder 5,1:1, nomor baris 3,5:1 |
+| ACC-003 Buta warna | [~] | `check:vision`: peran utama minimal ΔE 9,9. Beberapa pasangan lain tetap dekat, mis. komentar dan tag HTML |
+| ACC-004 Kenyamanan | [~] | Hanya bisa dinilai dengan pemakaian beberapa hari |
+| ACC-005 Status interaksi | [x] | Kursor dan fokus 11,4:1. Latar baris aktif dan hover sengaja tipis (1,11:1) |
+
 ## Keputusan desain ulang 0.2.0
 
 Pemilik proyek meminta semua tema dan namanya dirancang ulang dengan nuansa hijau terminal hacker, setelah kontras tema lama dinilai terlalu tinggi untuk sesi panjang. Dari prototype dipilih nama **NubiShell** dengan tiga tema:

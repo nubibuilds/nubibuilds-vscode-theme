@@ -1,6 +1,6 @@
 // Single source of truth for the NubiShell themes.
 // Every colour lives in `palettes`; every tunable transparency lives in `alphas`.
-// Run `npm run build` to regenerate the three theme files in themes/.
+// Run `npm run build` to regenerate the four theme files in themes/.
 
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -8,16 +8,18 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-// Three themes share every rule in this file and differ only in palette and in
-// the strength of the transparent layers. NUBI_VARIANT selects one; running
-// this script without it builds all three.
+// Four themes share the rules in this file and differ in palette and in the
+// strength of the transparent layers. Prism adds a few rules of its own; see
+// `isPrism`. NUBI_VARIANT selects one theme; without it, all four are built.
 //   root      modern hacker terminal: green keywords, sand strings
 //   phosphor  classic CRT: greens only; warm colours mean numbers or trouble
-//   moss      yellow-green on a lighter background, the softest of the three
+//   moss      yellow-green on a lighter background, the softest of the four
+//   prism     full colour on Phosphor's background, checked for colour blindness
 export const VARIANTS = {
   root: { name: 'NubiShell Root', file: 'nubishell-root-color-theme.json' },
   phosphor: { name: 'NubiShell Phosphor', file: 'nubishell-phosphor-color-theme.json' },
   moss: { name: 'NubiShell Moss', file: 'nubishell-moss-color-theme.json' },
+  prism: { name: 'NubiShell Prism', file: 'nubishell-prism-color-theme.json' },
 };
 export const VARIANT = process.env.NUBI_VARIANT ?? 'root';
 if (!(VARIANT in VARIANTS)) throw new Error(`Unknown NUBI_VARIANT "${VARIANT}"`);
@@ -27,7 +29,7 @@ export const THEME_PATH = resolve(ROOT, 'themes', VARIANTS[VARIANT].file);
 // Palette
 // ---------------------------------------------------------------------------
 
-// Notes that hold for all three palettes:
+// Notes that hold for all palettes:
 // - The whole window shares `bg`: editor, tabs, activity bar, side bar, panel,
 //   terminal, status bar and title bar. Only `divider` separates them.
 // - `surface` and `bar` are for things on top of it: menus, widgets, pop-ups.
@@ -172,8 +174,84 @@ export const palettes = {
     // Widget drop shadows, only ever used with alpha
     shadow: '#000000',
   },
+  prism: {
+    // Surfaces and text (surfaces as in Phosphor)
+    bg: '#0c140e',
+    surface: '#0a110c',
+    bar: '#080d09',
+    hover: '#122017',
+    line: '#1f3325',
+    divider: '#16241a',
+    fg: '#bad0bd',
+    hi: '#d1e4d4',
+    dim: '#81a688',
+    muted: '#688e71',
+    faint: '#52735a',
+    borderStrong: '#507158',
+    selectionList: '#15301d',
+    selectionListInactive: '#102115',
+    // Selection in a deep blue: it stands out without darkening the code on it
+    select: '#2b62b8',
+    // Interface signals: focus, warning, information, error, conflict
+    accent: '#61e293',
+    amber: '#deb251',
+    cyan: '#69c2e0',
+    coral: '#e8796c',
+    violet: '#b3a3d6',
+    orange: '#dfa06a',
+    teal: '#4fbf9a',
+    // Syntax roles
+    keyword: '#8dda93',
+    string: '#e6d17f',
+    func: '#87bef7',
+    type: '#8ae2e6',
+    number: '#e29a5e',
+    property: '#ada2d6',
+    module: '#61be9a',
+    operator: '#8cacad',
+    tag: '#f8907f',
+    param: '#f0b5ce',
+    self: '#f7a3a8',
+    decorator: '#cb97c3',
+    // Bracket pair levels: neighbours are kept far apart
+    b1: '#d6c58c',
+    b2: '#c490bb',
+    b3: '#74c1f0',
+    b4: '#9bcca1',
+    b5: '#e3956d',
+    b6: '#70c6c7',
+    // ANSI-only colours
+    blue: '#87a2ea',
+    redBright: '#f6b0a6',
+    greenBright: '#8ce8a5',
+    yellowBright: '#edd18f',
+    blueBright: '#b1c3f3',
+    magentaBright: '#cfc4e6',
+    cyanBright: '#a9def1',
+    // Widget drop shadows, only ever used with alpha
+    shadow: '#000000',
+  },
 };
-export const palette = palettes[VARIANT];
+
+// Roles a palette may set for itself. Without its own value a role borrows an
+// existing one, which is what Root, Phosphor and Moss do.
+const roleDefaults = (q) => ({
+  select: q.accent,
+  param: q.hi,
+  self: q.keyword,
+  decorator: q.type,
+  b1: q.operator,
+  b2: q.type,
+  b3: q.func,
+  b4: q.property,
+  b5: q.accent,
+  b6: q.module,
+});
+export const palette = { ...palettes[VARIANT], ...roleDefaults(palettes[VARIANT]), ...palettes[VARIANT] };
+
+// Rules that only Prism has. The other themes were released without them and
+// keep their colours unchanged.
+const isPrism = VARIANT === 'prism';
 
 // Transparent layers that sit on top of code. Tuned per theme so that every
 // syntax colour keeps >= 4.5:1 on top of them, also on the current line (see
@@ -258,6 +336,9 @@ const alphas = {
     commentRange: 0.12,
   },
 };
+// Prism shares Phosphor's background, so also its layers. Only the selection is
+// tuned separately, because it uses `select` instead of the accent.
+alphas.prism = { ...alphas.phosphor, selection: 0.305 };
 export const alpha = alphas[VARIANT];
 
 export function withAlpha(hex, a) {
@@ -631,7 +712,7 @@ export const workbenchColors = {
     'editor.lineHighlightBackground': p.hover,
     'editor.lineHighlightBorder': t(p.hover, 0), // explicitly no border
     'editor.inactiveLineHighlightBackground': t(p.hover, 0.6),
-    'editor.selectionBackground': t(p.accent, alpha.selection),
+    'editor.selectionBackground': t(p.select, alpha.selection),
     'editor.inactiveSelectionBackground': t(p.accent, alpha.selectionInactive),
     'editor.selectionHighlightBackground': t(p.accent, 0.1),
     'editor.selectionHighlightBorder': t(p.accent, 0.35),
@@ -735,25 +816,25 @@ export const workbenchColors = {
     'editorInfo.foreground': p.cyan,
     'editorHint.foreground': p.muted,
     'editorUnnecessaryCode.opacity': t(p.bg, 0.66), // only the alpha channel is used
-    'editorBracketHighlight.foreground1': p.operator,
-    'editorBracketHighlight.foreground2': p.type,
-    'editorBracketHighlight.foreground3': p.func,
-    'editorBracketHighlight.foreground4': p.property,
-    'editorBracketHighlight.foreground5': p.accent,
-    'editorBracketHighlight.foreground6': p.module,
+    'editorBracketHighlight.foreground1': p.b1,
+    'editorBracketHighlight.foreground2': p.b2,
+    'editorBracketHighlight.foreground3': p.b3,
+    'editorBracketHighlight.foreground4': p.b4,
+    'editorBracketHighlight.foreground5': p.b5,
+    'editorBracketHighlight.foreground6': p.b6,
     'editorBracketHighlight.unexpectedBracket.foreground': p.coral,
-    'editorBracketPairGuide.background1': t(p.operator, 0.3),
-    'editorBracketPairGuide.background2': t(p.type, 0.3),
-    'editorBracketPairGuide.background3': t(p.func, 0.3),
-    'editorBracketPairGuide.background4': t(p.property, 0.3),
-    'editorBracketPairGuide.background5': t(p.accent, 0.3),
-    'editorBracketPairGuide.background6': t(p.module, 0.3),
-    'editorBracketPairGuide.activeBackground1': t(p.operator, 0.75),
-    'editorBracketPairGuide.activeBackground2': t(p.type, 0.75),
-    'editorBracketPairGuide.activeBackground3': t(p.func, 0.75),
-    'editorBracketPairGuide.activeBackground4': t(p.property, 0.75),
-    'editorBracketPairGuide.activeBackground5': t(p.accent, 0.75),
-    'editorBracketPairGuide.activeBackground6': t(p.module, 0.75),
+    'editorBracketPairGuide.background1': t(p.b1, 0.3),
+    'editorBracketPairGuide.background2': t(p.b2, 0.3),
+    'editorBracketPairGuide.background3': t(p.b3, 0.3),
+    'editorBracketPairGuide.background4': t(p.b4, 0.3),
+    'editorBracketPairGuide.background5': t(p.b5, 0.3),
+    'editorBracketPairGuide.background6': t(p.b6, 0.3),
+    'editorBracketPairGuide.activeBackground1': t(p.b1, 0.75),
+    'editorBracketPairGuide.activeBackground2': t(p.b2, 0.75),
+    'editorBracketPairGuide.activeBackground3': t(p.b3, 0.75),
+    'editorBracketPairGuide.activeBackground4': t(p.b4, 0.75),
+    'editorBracketPairGuide.activeBackground5': t(p.b5, 0.75),
+    'editorBracketPairGuide.activeBackground6': t(p.b6, 0.75),
     'editorMarkerNavigation.background': p.surface,
     'editorMarkerNavigationError.background': p.coral,
     'editorMarkerNavigationError.headerBackground': t(p.coral, 0.14),
@@ -870,7 +951,7 @@ export const workbenchColors = {
     'terminal.foreground': p.fg,
     'terminalCursor.foreground': p.accent,
     'terminalCursor.background': p.bg,
-    'terminal.selectionBackground': t(p.accent, alpha.selection),
+    'terminal.selectionBackground': t(p.select, alpha.selection),
     'terminal.inactiveSelectionBackground': t(p.accent, alpha.selectionInactive),
     'terminal.ansiBlack': p.line,
     'terminal.ansiRed': p.coral,
@@ -1207,6 +1288,78 @@ export const workbenchColors = {
   },
 };
 
+// Colour IDs that extensions contribute through the Theme Color API, taken from
+// `contributes.colors` in the package.json of each extension (Error Lens 3.30.0,
+// GitLens 19.8.0, GitHub Pull Requests 0.188.0). VS Code ignores them when the
+// extension is not installed.
+export const EXTENSION_ID = /^(errorLens|gitlens|issues|pullRequests)\./;
+
+function extensionColors() {
+  const ids = {};
+  for (const [level, colour] of Object.entries({ error: p.coral, warning: p.amber, info: p.cyan, hint: p.accent })) {
+    ids[`errorLens.${level}Foreground`] = colour;
+    for (const part of ['Background', 'MessageBackground', 'RangeBackground']) {
+      ids[`errorLens.${level}${part}`] = t(colour, alpha.diffLine);
+    }
+    ids[`errorLens.statusBar${level[0].toUpperCase()}${level.slice(1)}Foreground`] = colour;
+  }
+  ids['errorLens.statusBarIconErrorForeground'] = p.coral;
+  ids['errorLens.statusBarIconWarningForeground'] = p.amber;
+
+  const gitlens = {
+    gutterBackground: p.surface,
+    gutterForeground: p.dim,
+    gutterUncommittedForeground: p.cyan,
+    trailingLineForeground: p.muted,
+    lineHighlightBackground: t(p.accent, alpha.selectionInactive),
+    lineHighlightOverviewRuler: p.accent,
+    openAutolinkedIssueIcon: p.accent,
+    closedAutolinkedIssueIcon: p.violet,
+    closedPullRequestIcon: p.coral,
+    openPullRequestIcon: p.accent,
+    queuedPullRequestIcon: p.amber,
+    mergedPullRequestIcon: p.violet,
+    unpublishedChangesIcon: p.accent,
+    unpublishedCommitIcon: p.accent,
+    unpulledChangesIcon: p.orange,
+    'decorations.branchAheadForeground': p.accent,
+    'decorations.branchBehindForeground': p.orange,
+    'decorations.branchDivergedForeground': p.amber,
+    'decorations.branchMissingUpstreamForeground': p.coral,
+    'decorations.statusMergingOrRebasingConflictForeground': p.coral,
+    'decorations.statusMergingOrRebasingForeground': p.amber,
+    'decorations.statusPausedOperationReadyForeground': p.accent,
+    'decorations.workspaceRepoMissingForeground': p.dim,
+    'decorations.workspaceCurrentForeground': p.accent,
+    'decorations.workspaceRepoOpenForeground': p.accent,
+    'decorations.worktreeHasUncommittedChangesForeground': p.amber,
+    'decorations.worktreeMissingForeground': p.coral,
+    timelineAdditions: p.accent,
+    timelineDeletions: p.coral,
+    graphChangesColumnAdded: p.accent,
+    graphChangesColumnDeleted: p.coral,
+    launchpadIndicatorMergeable: p.accent,
+    launchpadIndicatorMergeableHover: p.accent,
+    launchpadIndicatorBlocked: p.coral,
+    launchpadIndicatorBlockedHover: p.coral,
+    launchpadIndicatorAttention: p.amber,
+    launchpadIndicatorAttentionHover: p.amber,
+  };
+  const lanes = [p.cyan, p.accent, p.violet, p.amber, p.b2, p.type, p.orange, p.blue, p.string, p.module];
+  lanes.forEach((colour, i) => { gitlens[`graphLane${i + 1}`] = colour; });
+  for (const [name, colour] of Object.entries(gitlens)) ids[`gitlens.${name}Color`] = colour;
+
+  return {
+    ...ids,
+    'issues.open': p.accent,
+    'issues.newIssueDecoration': p.muted,
+    'pullRequests.merged': p.violet,
+    'pullRequests.draft': p.dim,
+    'pullRequests.closed': p.coral,
+  };
+}
+if (isPrism) workbenchColors.Extensions = extensionColors();
+
 // ---------------------------------------------------------------------------
 // TextMate token rules
 // ---------------------------------------------------------------------------
@@ -1262,8 +1415,8 @@ export const tokenRules = [
     'constant.other.database-name.sql',
     'constant.other.table-name.sql',
   ]),
-  rule('Parameters', p.hi, 'italic', ['variable.parameter', 'meta.parameter variable.other.readwrite']),
-  rule('Language variables (this, self, super)', p.keyword, 'italic', [
+  rule('Parameters', p.param, 'italic', ['variable.parameter', 'meta.parameter variable.other.readwrite']),
+  rule('Language variables (this, self, super)', p.self, 'italic', [
     'variable.language',
     'variable.parameter.function.language.special',
     'variable.language.special.self',
@@ -1431,7 +1584,7 @@ export const tokenRules = [
   rule('Built-in properties', p.property, 'italic', ['support.variable.property', 'support.constant.property.math']),
 
   // --- Decorators ---------------------------------------------------------
-  rule('Decorators and annotations', p.type, 'italic', [
+  rule('Decorators and annotations', p.decorator, 'italic', [
     'entity.name.function.decorator',
     'punctuation.decorator',
     'punctuation.definition.decorator',
@@ -1530,6 +1683,44 @@ export const tokenRules = [
   rule('Log debug', p.violet, '', ['token.debug-token']),
 ];
 
+// Grammars that name their tokens differently from the rest. Covered by
+// scripts/check-languages.mjs.
+if (isPrism) {
+  tokenRules.push(
+    rule('Language gaps: types', p.type, '', [
+      'source.cs keyword.type',
+      'storage.type.haskell',
+      'constant.other.haskell',
+      'meta.group.simple.subexpression.powershell storage.type.powershell',
+      'entity.name.section.toml',
+      'entity.name.section.group-title',
+      'entity.name.section.group-title punctuation.definition.entity',
+    ]),
+    rule('Language gaps: properties and keys', p.property, '', [
+      'entity.name.variable.property',
+      'keyword.other.definition.ini',
+      'variable.key.dotenv',
+      'entity.name.tag.http',
+    ]),
+    rule('Language gaps: parameters', p.param, 'italic', [
+      'entity.name.variable.parameter',
+      'variable.parameter.function.swift entity.name.function.swift',
+    ]),
+    rule('Language gaps: annotations', p.decorator, 'italic', [
+      'storage.modifier.attribute.swift',
+      'entity.name.type.annotation.kotlin',
+    ]),
+    // The object passed to a decorator, such as Angular's @Component({ ... }),
+    // is ordinary code and must not take the decorator colour.
+    rule('Functions inside decorator arguments', p.func, '', [
+      'meta.decorator meta.objectliteral entity.name.function',
+      'meta.decorator meta.objectliteral expression.ng entity.name.function',
+    ]),
+    rule('Variables inside decorator arguments', p.fg, '', ['meta.decorator meta.objectliteral variable.other.readwrite']),
+    rule('Properties inside decorator arguments', p.property, '', ['meta.decorator meta.objectliteral variable.other.property']),
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Semantic tokens (must agree with the TextMate rules above)
 // ---------------------------------------------------------------------------
@@ -1552,16 +1743,16 @@ export const semanticTokenColors = {
   property: p.property,
   event: p.property,
   variable: p.fg,
-  parameter: { foreground: p.hi, italic: true },
-  selfParameter: { foreground: p.keyword, italic: true },
-  clsParameter: { foreground: p.keyword, italic: true },
-  selfKeyword: { foreground: p.keyword, italic: true },
+  parameter: { foreground: p.param, italic: true },
+  selfParameter: { foreground: p.self, italic: true },
+  clsParameter: { foreground: p.self, italic: true },
+  selfKeyword: { foreground: p.self, italic: true },
   lifetime: { foreground: p.keyword, italic: true },
   namespace: p.module,
   keyword: p.keyword,
   modifier: p.keyword,
-  decorator: { foreground: p.type, italic: true },
-  annotation: { foreground: p.type, italic: true },
+  decorator: { foreground: p.decorator, italic: true },
+  annotation: { foreground: p.decorator, italic: true },
   attribute: { foreground: p.type, italic: true },
   operator: p.operator,
   macro: { foreground: p.func, bold: true },
@@ -1587,6 +1778,17 @@ export const semanticTokenColors = {
   '*.defaultLibrary': { italic: true },
   '*.modification': { underline: true },
 };
+
+// Prism colours file-level constants like the TextMate fallback does; local
+// `const` variables still read as plain text.
+if (isPrism) {
+  Object.assign(semanticTokenColors, {
+    'variable.readonly': p.number,
+    'variable.readonly.local': p.fg,
+    'variable.readonly.defaultLibrary': p.fg,
+    '*.documentation': { italic: true },
+  });
+}
 
 // ---------------------------------------------------------------------------
 // Assemble

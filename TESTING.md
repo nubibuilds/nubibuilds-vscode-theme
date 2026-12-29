@@ -6,9 +6,9 @@ Nama warna (`accent`, `amber`, dan seterusnya) mengacu ke palet di `scripts/buil
 
 ## T0. Persiapan
 
-1. Di folder proyek, jalankan `npm run build && npm run check`. Keduanya harus selesai tanpa kegagalan.
+1. Di folder proyek, jalankan `npm ci` (sekali saja), lalu `npm run build && npm run check`. Keduanya harus selesai tanpa kegagalan.
 2. Buka folder proyek di VS Code, lalu pilih menu **Run > Start Debugging** (konfigurasi **Run Extension**). Tombolnya `F5`; di keyboard Mac tekan `Fn+F5`, karena `F5` saja membuka Dictation. Jendela baru bertajuk *Extension Development Host* terbuka pada folder `samples/`.
-3. Di jendela baru itu: `Cmd+Shift+P` → **Preferences: Color Theme** → **NubiShell Root**. Ada tiga tema: **NubiShell Root**, **NubiShell Phosphor** (hampir seluruhnya hijau) dan **NubiShell Moss** (paling lembut). Di daftar itu, panah atas/bawah langsung mengganti tema tanpa Enter, jadi mudah dibandingkan. Jalankan semua langkah dengan Root; untuk Phosphor dan Moss cukup ulangi T1, T3, T4, T6, T8 dan T9.
+3. Di jendela baru itu: `Cmd+Shift+P` → **Preferences: Color Theme** → **NubiShell Root**. Ada empat tema: **NubiShell Root**, **NubiShell Phosphor** (hampir seluruhnya hijau), **NubiShell Moss** (paling lembut) dan **NubiShell Prism** (penuh warna). Di daftar itu, panah atas/bawah langsung mengganti tema tanpa Enter, jadi mudah dibandingkan. Jalankan semua langkah dengan Root; untuk Phosphor dan Moss cukup ulangi T1, T3, T4, T6, T8 dan T9. Untuk Prism ulangi langkah yang sama ditambah T5 dan T16.
 4. Pastikan semantic highlighting menyala: buka Settings, cari `editor.semanticHighlighting.enabled`, nilainya harus `true` atau `configuredByTheme` (tema ini menyalakannya sendiri).
 5. Untuk memeriksa satu token: taruh kursor di token itu, lalu `Cmd+Shift+P` → **Developer: Inspect Editor Tokens and Scopes**. Kotak yang muncul menampilkan `foreground`, `font style`, daftar `textmate scopes`, dan, kalau language server menyediakannya, `semantic token type` beserta `modifiers`. Baris paling bawah menyebut aturan tema mana yang menang.
 6. Disarankan menyalakan `workbench.editor.highlightModifiedTabs` supaya garis `amber` pada tab yang belum disimpan terlihat.
@@ -303,3 +303,20 @@ Tidak ada date picker bawaan di VS Code, jadi item itu tidak bisa diuji.
 2. Kemas: `npm run package` → `nubibuilds-dark-<versi>.vsix` (versi dari `package.json`).
 3. Kalau ingin memasang ke VS Code utama: `code --install-extension nubibuilds-dark-<versi>.vsix`. Untuk mencopot: `code --uninstall-extension danaharliansyah.nubibuilds-dark`.
 4. Sebelum dipublikasikan: dorong `main` ke GitHub (gambar di `README.md` dirujuk lewat URL repo, jadi baru tampil setelah ada di sana dan repo-nya publik), lalu terbitkan dengan `npx @vscode/vsce login danaharliansyah` dan `npx @vscode/vsce publish`. ID `publisher` di `package.json` adalah `danaharliansyah`. Galeri di `images/README.md` boleh dipindahkan ke `README.md`.
+
+## T16. Extension populer (syarat rilis Prism)
+
+Jalankan dengan **NubiShell Prism**. Pasang extension-nya di VS Code biasa bersama `.vsix` hasil `npm run package`, karena Extension Development Host tidak selalu memuat extension lain. Catat hasilnya di tabel EXT di `CHECKLIST.md`.
+
+| Extension | Cara | Harus terlihat |
+| --- | --- | --- |
+| Error Lens | Buka file dengan error dan warning | Error `coral`, warning `amber`, info `cyan`, hint `accent`; kode di baris itu tetap terbaca |
+| GitLens | Buka file di repo Git, klik satu baris, buka Commit Graph | Catatan commit di ujung baris abu-hijau dan terbaca; jalur graph memakai warna Prism |
+| GitHub Pull Requests | Buka satu pull request | Status open `accent`, merged `violet`, closed `coral`, draft `dim` |
+| Indent Rainbow | Buka `sample.py` | Warna indentasi tipis; komentar tetap terbaca |
+| Todo Tree, Better Comments, Code Spell Checker | Tulis `TODO`, `// !`, `// ?` dan kata salah eja | Sorotan memakai warna extension. Catat yang sulit dibaca, jangan dianggap gagal |
+| Git Graph, Git History | Buka grafik dan riwayat commit | Teks dan garis terbaca. Git Graph memakai warnanya sendiri |
+| ESLint, Prettier, Tailwind CSS IntelliSense | Buka proyek yang memakainya | Squiggle, ikon Status Bar, dan daftar saran mengikuti tema |
+| Docker, Prisma, REST Client | Buka `Dockerfile`, `.prisma`, `.http` | Keyword, tipe, string dan key berbeda warna |
+| Material Icon Theme atau vscode-icons | Aktifkan, lihat Explorer | Ikon terlihat jelas di latar gelap; warnanya milik extension |
+| Project Manager, Peacock | Buka daftar proyek; ganti warna workspace | Daftar terbaca. Peacock menimpa warna tema lewat `settings.json` |

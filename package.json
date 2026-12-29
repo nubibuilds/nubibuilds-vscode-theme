@@ -1,7 +1,7 @@
 {
   "name": "nubibuilds-dark",
   "displayName": "NubiShell",
-  "description": "Three green hacker-terminal dark themes: Root (modern terminal), Phosphor (classic green CRT) and Moss (soft, for long sessions). WCAG-checked contrast, softened to be easy on the eyes, with full semantic highlighting. Formerly NubiBuilds Dark.",
+  "description": "Four dark themes with a green hacker-terminal look: Root (modern terminal), Phosphor (classic green CRT), Moss (soft, for long sessions) and Prism (full colour on Phosphor's background). WCAG-checked contrast, softened to be easy on the eyes, with full semantic highlighting. Formerly NubiBuilds Dark.",
   "version": "0.3.0",
   "publisher": "danaharliansyah",
   "author": {
@@ -31,7 +31,8 @@
     "phosphor",
     "minimal",
     "retro",
-    "semantic highlighting"
+    "semantic highlighting",
+    "colorful"
   ],
   "contributes": {
     "themes": [
@@ -49,6 +50,11 @@
         "label": "NubiShell Moss",
         "uiTheme": "vs-dark",
         "path": "./themes/nubishell-moss-color-theme.json"
+      },
+      {
+        "label": "NubiShell Prism",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nubishell-prism-color-theme.json"
       }
     ]
   },
@@ -56,7 +62,12 @@
     "build": "node scripts/build-theme.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:coverage": "node scripts/check-coverage.mjs",
-    "check": "node scripts/check-contrast.mjs && node scripts/check-coverage.mjs",
+    "check:vision": "node scripts/check-vision.mjs",
+    "check:languages": "node scripts/check-languages.mjs",
+    "check": "npm run check:contrast && npm run check:coverage && npm run check:vision && npm run check:languages",
     "package": "npm run build && npm run check && npx --yes @vscode/vsce package"
+  },
+  "devDependencies": {
+    "shiki": "1.29.2"
   }
 }

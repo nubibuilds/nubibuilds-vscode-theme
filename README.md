@@ -1,6 +1,6 @@
 # NubiShell
 
-![NubiShell: three green terminal themes for VS Code, shown as Phosphor, Root and Moss](images/NubiShell_Cover.png)
+![NubiShell: four dark terminal themes for VS Code, showing the same code in Phosphor, Root, Prism and Moss](images/NubiShell_Cover_Four.png)
 
 Four dark colour themes for Visual Studio Code with a green hacker-terminal
 look. Contrast is kept high enough to read comfortably and low enough not to

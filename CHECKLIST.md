@@ -450,7 +450,7 @@ Kriteria:
 - [x] Terminal diuji dengan 16 warna ANSI → T6
 - [x] Explorer, Source Control, Search, Debug dan Problems diuji → T2, T7, T8, T9, T10
 - [x] Popup, dialog, hover, selection dan focus diuji → T11, T12, T14
-- [~] Screenshot dokumentasi dibuat untuk area utama → T15. **Belum ada tangkapan layar asli untuk 0.3.0.** `images/NubiShell_Cover.png` dan 22 gambar pratinjau (20 bahasa di Root, ditambah TypeScript di Phosphor dan Moss) adalah hasil render grammar TextMate dengan warna tema, tanpa semantic highlighting, warna pasangan kurung, maupun workbench yang sebenarnya. `images/NubiBuilds_Cover.png` tetap disimpan karena README versi 0.1.2 yang sudah terbit di Marketplace menautkannya
+- [~] Screenshot dokumentasi dibuat untuk area utama → T15. **Belum ada tangkapan layar asli untuk 0.3.0.** `images/NubiShell_Cover.png` dan 22 gambar pratinjau (20 bahasa di Root, ditambah TypeScript di Phosphor dan Moss) adalah hasil render grammar TextMate dengan warna tema, tanpa semantic highlighting, warna pasangan kurung, maupun workbench yang sebenarnya. `images/NubiBuilds_Cover.png` tetap disimpan karena README versi 0.1.2 yang sudah terbit di Marketplace menautkannya. `images/NubiShell_Cover.png` disimpan dengan alasan yang sama untuk versi 0.2.0 dan 0.3.0; README sekarang memakai `images/NubiShell_Cover_Four.png`
 - [x] README menjelaskan tema dan cara mengaktifkannya
 - [x] Pengemasan VSIX berhasil: `nubibuilds-dark-0.3.0.vsix` (tiga tema dan ikon `images/icon.png`), tanpa flag pengecualian. `package.json` punya `repository` (GitHub) dan lisensi MIT (`LICENSE`, field `license`)
 - [x] Extension diuji melalui Extension Development Host → T0

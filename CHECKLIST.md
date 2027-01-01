@@ -76,12 +76,12 @@ Kekuatan sorotan, disetel supaya semua warna syntax tetap ≥ 4,5:1 di atasnya, 
 | Ukuran | Root | Phosphor | Moss |
 | --- | --- | --- | --- |
 | Kegagalan `npm run check` | 0 | 0 | 0 |
-| Pasangan kontras diperiksa | 1.581 | 1.581 | 1.581 |
+| Pasangan kontras diperiksa | 2.265 | 2.265 | 2.265 |
 | Pasangan teks terendah (minimum 4,5:1) | 4,58 | 4,56 | 4,54 |
 | Komponen non-teks terendah (minimum 3:1) | 3,10 | 3,09 | 3,10 |
 | Jarak kategori syntax terendah (ΔE minimum 12) | 15,71 | 12,23 | 12,30 |
 
-Tiap tema menetapkan 842 Color ID, 54 aturan token TextMate (240 selector scope), dan 46 aturan semantic token.
+Root, Phosphor dan Moss masing-masing menetapkan 842 Color ID, 54 aturan token TextMate (240 selector scope), dan 46 aturan semantic token. Prism menetapkan 842 Color ID yang sama ditambah 74 untuk extension, 61 aturan token (259 selector scope), dan 49 aturan semantic token.
 
 ### Verifikasi Color ID
 
@@ -240,13 +240,13 @@ Kriteria:
 
 - [x] Kategori utama konsisten dan mudah dibedakan → T4
 - [x] Terbaca pada kode padat dan bersarang → T4
-- [x] Komentar, string, keyword, fungsi, tipe, properti dan variabel tidak mirip (ΔE terendah 21,2; minimum 12)
+- [x] Komentar, string, keyword, fungsi, tipe, properti dan variabel tidak mirip (ΔE terendah 12,23 di Phosphor; minimum 12)
 - [x] Terbaca pada bahasa tertanam → T4 (`sample.html`, `sample.md`, `sample.php`)
 - [x] Warna tidak bergantung pada satu bahasa → T4. Scope khusus bahasa (Go, Rust, PHP, SQL, YAML) ditulis dari pengetahuan tentang grammar-nya, bukan dari hasil Inspect Tokens; uji manual tidak menemukan token yang salah warna
 
 ## 5. Semantic highlighting
 
-Tiap token di bawah punya aturan di `semanticTokenColors`, dan warna serta gayanya dibandingkan otomatis dengan aturan TextMate untuk jenis token yang sama (25 pasangan).
+Tiap token di bawah punya aturan di `semanticTokenColors`, dan warna serta gayanya dibandingkan otomatis dengan aturan TextMate untuk jenis token yang sama (24 pasangan).
 
 - [x] class · [x] interface · [x] enum · [x] function · [x] method · [x] property · [x] variable · [x] parameter
 - [x] type · [x] namespace · [x] keyword · [x] decorator · [x] operator · [x] macro · [x] enumMember
@@ -414,7 +414,7 @@ Kriteria:
 
 ## 14. Accessibility dan visual states
 
-- [x] Kontras teks terhadap latar: 1.277 pasangan dihitung, 0 gagal
+- [x] Kontras teks terhadap latar: 2.265 pasangan per tema (2.625 untuk Prism) dihitung, 0 gagal
 - [x] Focus indicator: `focusBorder` = `accent`, ≥ 3:1 di atas `bg`, `surface`, `bar`, `hover`, `selectionList`
 - [x] State navigasi keyboard: `list.focusOutline`, `list.focusAndSelectionOutline`, `list.inactiveFocusOutline`, `statusBarItem.focusBorder`, `activityBar.activeFocusBorder`
 - [x] Selection (`selectionList` + teks `hi`) · [x] Hover (latar `hover`) · [x] Active (teks `hi` + garis `accent`)
@@ -442,7 +442,7 @@ Kriteria:
 ## 15. Final quality gates
 
 - [x] Semua kelompok prioritas utama diperiksa: otomatis dan manual
-- [x] Semua Color ID relevan dari dokumentasi resmi dipetakan: 837 dari 971; 134 sisanya dijelaskan di atas
+- [x] Semua Color ID relevan dari dokumentasi resmi dipetakan: 842 dari 971; 129 sisanya dijelaskan di atas
 - [~] Tidak ada warna penting yang hanya mengandalkan default tanpa keputusan: keputusan untuk yang dibiarkan default sudah dicatat, tetapi 59 ID UI baru (`agents*`, `modern*`, dan sejenisnya) dibiarkan karena tidak bisa saya nilai, bukan karena sudah diputuskan warnanya
 - [ ] ~~Dark/light konsisten secara semantik~~ tidak berlaku: hanya varian gelap
 - [x] Syntax diuji pada beberapa bahasa dan file nyata → T4 (file contoh sudah ada)
